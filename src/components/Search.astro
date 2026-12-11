@@ -11,7 +11,7 @@ const { autofocus = false } = Astro.props;
 </form>
 
 <script>
-  import Fuse from 'fuse.js';
+  import { makeFinder } from '../lib/find.js';
   import { VERDICTS } from '../lib/verdicts.js';
   import { icon } from '../lib/icons.js';
   import { cleanMiss } from '../lib/miss.js';
@@ -21,18 +21,13 @@ const { autofocus = false } = Astro.props;
   const form = document.querySelector<HTMLFormElement>('[data-search]')!;
   const input = form.querySelector<HTMLInputElement>('input')!;
   const list = form.querySelector<HTMLUListElement>('.results')!;
-  let fuse: Fuse<Entry> | null = null;
+  let finder: ((q: string, limit?: number) => Entry[]) | null = null;
 
   async function load() {
-    if (fuse) return fuse;
+    if (finder) return finder;
     const res = await fetch('/search-index.json');
-    const entries: Entry[] = await res.json();
-    fuse = new Fuse(entries, {
-      keys: [{ name: 'name', weight: 2 }, { name: 'synonyms', weight: 1 }],
-      threshold: 0.35,
-      ignoreLocation: true,
-    });
-    return fuse;
+    finder = makeFinder(await res.json()) as (q: string, limit?: number) => Entry[];
+    return finder;
   }
 
   function chip(v: keyof typeof VERDICTS) {
@@ -46,20 +41,21 @@ const { autofocus = false } = Astro.props;
   // so the A to Z can grow. Sent once per word, after typing pauses.
   const reported = new Set<string>();
   let missTimer = 0;
+  function sendMiss(q: string) {
+    const key = q.toLowerCase();
+    if (reported.has(key) || !cleanMiss(q)) return;
+    reported.add(key);
+    try { navigator.sendBeacon('/api/miss', q); } catch { /* not supported */ }
+  }
   function reportMiss(q: string) {
     clearTimeout(missTimer);
-    missTimer = window.setTimeout(() => {
-      const key = q.toLowerCase();
-      if (reported.has(key) || input.value.trim() !== q || !cleanMiss(q)) return;
-      reported.add(key);
-      try { navigator.sendBeacon('/api/miss', q); } catch { /* not supported */ }
-    }, 1500);
+    missTimer = window.setTimeout(() => { if (input.value.trim() === q) sendMiss(q); }, 1500);
   }
 
   async function render() {
     const q = input.value.trim();
     if (q.length < 2) { list.hidden = true; list.replaceChildren(); return; }
-    const hits = (await load()).search(q, { limit: 8 });
+    const hits = (await load())(q, 8);
     list.replaceChildren();
     if (!hits.length) {
       reportMiss(q);
@@ -68,7 +64,7 @@ const { autofocus = false } = Astro.props;
       li.innerHTML = 'Nothing found. Try another word, browse the <a href="/a-z/">A to Z</a>, or ask Guernsey Waste on 01481 221234.';
       list.append(li);
     }
-    for (const { item } of hits) {
+    for (const item of hits) {
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = `/${item.id}/`;
@@ -85,8 +81,14 @@ const { autofocus = false } = Astro.props;
 
   input.addEventListener('focus', load, { once: true });
   input.addEventListener('input', render);
-  form.addEventListener('submit', (e) => {
-    const first = list.querySelector<HTMLAnchorElement>('a');
-    if (first) { e.preventDefault(); location.href = first.href; }
+  // Enter opens the top result. With no result it stays put, shows "Nothing found"
+  // and counts the search straight away instead of waiting for the pause.
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await render();
+    const first = list.querySelector<HTMLAnchorElement>('li:not(.none) a');
+    if (first) { location.href = first.href; return; }
+    const q = input.value.trim();
+    if (q.length >= 2) { clearTimeout(missTimer); sendMiss(q); }
   });
 </script>
