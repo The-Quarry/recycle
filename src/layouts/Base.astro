@@ -49,6 +49,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main>
       {!ownH1 && <h1 class="sr-only">{heading === 'Which bag?' ? 'Which bag? Guernsey recycling checker' : heading}</h1>}
       <slot />
+      <p class="funded">This tool is funded by readers of The Quarry. <a href="https://www.thequarry.media/#/portal/signup" target="_blank" rel="noopener">Join free</a> or <a href="https://www.thequarry.media/help-us-if-you-can/" target="_blank" rel="noopener">support our work</a>.</p>
     </main>
     <footer class="foot">
       <p>
