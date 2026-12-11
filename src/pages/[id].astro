@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import { VERDICTS } from '../lib/verdicts.js';
+import { bag, icon } from '../lib/icons.js';
 
 export async function getStaticPaths() {
   const items = await getCollection('items');
@@ -20,17 +21,17 @@ const description = `${item.name}: ${item.parts ? 'split it up' : v.label}. ${it
 ---
 <Base title={`${item.name}: which bag? | Guernsey recycling checker`} description={description} ownH1>
   <a class="back" href="/">← Check another item</a>
-  <h1 style="font-size:26px;margin:4px 0 0">{item.name}</h1>
+  <h1 class="itemh"><Fragment set:html={icon(item.icon, 30)} />{item.name}</h1>
 
   {item.parts ? (
     <div class="banner" style="background:var(--yellow)">
-      <p class="goes">It depends on the part</p>
-      <p class="where">Split it up</p>
+      <div><p class="goes">It depends on the part</p><p class="where">Split it up</p></div>
+      <Fragment set:html={bag('split', 64)} />
     </div>
   ) : (
     <div class={`banner v-${item.verdict}`}>
-      <p class="goes">{kerbside ? 'Goes in your' : 'Not for kerbside bags'}</p>
-      <p class="where">{v.label}</p>
+      <div><p class="goes">{kerbside ? 'Goes in your' : 'Not for kerbside bags'}</p><p class="where">{v.label}</p></div>
+      <span class="artwrap"><Fragment set:html={bag(item.verdict, 64)} /></span>
     </div>
   )}
 
@@ -40,7 +41,12 @@ const description = `${item.name}: ${item.parts ? 'split it up' : v.label}. ${it
     <>
       <h3 style="margin:0 0 8px">Where each part goes</h3>
       <ul class="parts">
-        {item.parts.map((p) => <li><span>{p.part}</span><span class={`v v-${p.verdict}`}>{VERDICTS[p.verdict].label}</span></li>)}
+        {item.parts.map((p) => (
+          <li>
+            <span class="pt">{p.icon && <Fragment set:html={icon(p.icon, 22)} />}{p.part}</span>
+            <span class="pv"><Fragment set:html={bag(p.verdict, 26)} /><span class={`v v-${p.verdict}`}>{VERDICTS[p.verdict].chip}</span></span>
+          </li>
+        ))}
       </ul>
     </>
   )}

@@ -2,14 +2,36 @@
   "headline": "Why this matters",
   "intro": "More recycling is being rejected because the wrong things end up in blue bags. Guernsey Waste says about one household in ten causes the problem, usually through confusion rather than on purpose.",
   "figures": [
-    { "value": "700+ tonnes", "label": "rejected at the sorting plant in 2025, up from about 220 tonnes in 2024" },
-    { "value": "1,400 tonnes", "label": "of blue-bag material collected from households in 2025" },
-    { "value": "1 in 10", "label": "households getting it wrong, according to Guernsey Waste" }
+    {
+      "value": "1,400 tonnes",
+      "label": "of blue-bag material collected from households in 2025"
+    },
+    {
+      "value": "1 in 10",
+      "label": "households getting it wrong, according to Guernsey Waste"
+    }
   ],
   "footnote": "Most of the rejected material came from blue bags and could have been recycled if it had not been contaminated. The extra sorting costs more, and Guernsey Waste says that cost will be passed on to islanders.",
   "source": {
     "name": "Guernsey Waste media release, 9 December 2026",
     "url": "https://www.gov.gg/letsgetitright"
   },
-  "storyUrl": null
+  "storyUrl": null,
+  "chart": {
+    "title": "Recycling rejected at the sorting plant",
+    "unit": "tonnes",
+    "bars": [
+      {
+        "label": "2024",
+        "value": 220,
+        "display": "About 220"
+      },
+      {
+        "label": "2025",
+        "value": 700,
+        "display": "More than 700"
+      }
+    ],
+    "note": "More than three times as much in a year"
+  }
 }
