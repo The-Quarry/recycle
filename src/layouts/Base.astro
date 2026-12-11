@@ -59,11 +59,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       // search results and the tonight panel instead of scrolling inside itself.
       if (window.parent !== window) {
         var send = function () {
-          window.parent.postMessage({ type: 'quarry-recycle-height', height: document.documentElement.scrollHeight }, '*');
+          // Measure the content, not the window: inside a tall frame the window never shrinks.
+          window.parent.postMessage({ type: 'quarry-recycle-height', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
         };
         window.addEventListener('load', send);
+        // After moving between pages inside the checker (not on the story's first
+        // load), ask the story page to bring the top of the checker back into view.
+        try {
+          if (document.referrer && new URL(document.referrer).origin === location.origin) {
+            window.addEventListener('load', function () {
+              send();
+              window.parent.postMessage({ type: 'quarry-recycle-top' }, '*');
+            });
+          }
+        } catch (e) {}
         document.addEventListener('DOMContentLoaded', function () {
-          if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.documentElement);
+          if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
           send();
         });
       }
