@@ -164,3 +164,19 @@ html.embed main { padding-top: 10px; }
 .barrow .fill.now { background: var(--alert); }
 .barrow .val { grid-area: val; font-size: 13px; font-weight: 600; margin-top: 3px; }
 .context .figs { grid-template-columns: repeat(2, 1fr); }
+.calbox { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.callinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.calbox .small { margin: 0; }
+.reuse { border-color: var(--green); background: #f1f7f3; margin-bottom: 16px; }
+.reuse h2 { font-size: 17px; margin-bottom: 6px; }
+.makes { display: grid; gap: 8px; margin-bottom: 8px; }
+.make { border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; background: var(--paper); }
+.make h3 { font-size: 16px; margin: 0 0 4px; }
+.make p { margin: 0; font-size: 14px; }
+.make .from { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; margin: 0 0 6px; }
+.make .adult { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; background: var(--yellow); border: 1px solid var(--ink); border-radius: 999px; padding: 2px 9px; }
+.makehero { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-decoration: none; }
+.makehero strong { font: 700 18px/1.2 var(--head); display: block; }
+.makehero span { font-size: 13.5px; }
+.tagnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+.tagnav a { display: inline-block; border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 500; text-decoration: none; }

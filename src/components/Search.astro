@@ -14,6 +14,7 @@ const { autofocus = false } = Astro.props;
   import Fuse from 'fuse.js';
   import { VERDICTS } from '../lib/verdicts.js';
   import { icon } from '../lib/icons.js';
+  import { cleanMiss } from '../lib/miss.js';
 
   type Entry = { id: string; name: string; icon: string; synonyms: string[]; verdict: keyof typeof VERDICTS };
 
@@ -41,12 +42,27 @@ const { autofocus = false } = Astro.props;
     return s;
   }
 
+  // Searches that find nothing are counted (the word only, nothing about the person)
+  // so the A to Z can grow. Sent once per word, after typing pauses.
+  const reported = new Set<string>();
+  let missTimer = 0;
+  function reportMiss(q: string) {
+    clearTimeout(missTimer);
+    missTimer = window.setTimeout(() => {
+      const key = q.toLowerCase();
+      if (reported.has(key) || input.value.trim() !== q || !cleanMiss(q)) return;
+      reported.add(key);
+      try { navigator.sendBeacon('/api/miss', q); } catch { /* not supported */ }
+    }, 1500);
+  }
+
   async function render() {
     const q = input.value.trim();
     if (q.length < 2) { list.hidden = true; list.replaceChildren(); return; }
     const hits = (await load()).search(q, { limit: 8 });
     list.replaceChildren();
     if (!hits.length) {
+      reportMiss(q);
       const li = document.createElement('li');
       li.className = 'none';
       li.innerHTML = 'Nothing found. Try another word, browse the <a href="/a-z/">A to Z</a>, or ask Guernsey Waste on 01481 221234.';
