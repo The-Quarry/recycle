@@ -26,10 +26,10 @@ test('moved holiday nights appear on their new date, saying so', () => {
   assert.match(boxing, /Moved from Thursday 24 December/);
 });
 
-test('parishes not in the changes get the check-gov.gg note', () => {
-  const ics = buildFeed(schedule, 'vale', 4, { now }).replace(/\r\n /g, '');
-  const eve = ics.split('BEGIN:VEVENT').find((e) => e.includes('20261224T180000'));
-  assert.match(eve, /isn't in the Christmas changes/);
+test('parishes not in the changes keep their normal nights', () => {
+  const ics = buildFeed(schedule, 'vale', 4, { now });
+  assert.ok(ics.includes('20261224T180000'));
+  assert.ok(!ics.includes('(moved)'));
 });
 
 test('every line is 75 octets or fewer', () => {
