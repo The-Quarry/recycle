@@ -1,0 +1,1718 @@
+[
+  {
+    "id": "plastic-bottles",
+    "name": "Plastic drinks bottles",
+    "synonyms": [
+      "water bottle",
+      "pop bottle",
+      "fizzy drink bottle",
+      "squash bottle",
+      "coke bottle"
+    ],
+    "verdict": "blue",
+    "reason": "Plastic bottles from food and drink are exactly what the blue bag is for.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine.",
+      "Squash it to save space. Plastic bottle tops can go in too."
+    ],
+    "related": [
+      "bottle-tops",
+      "milk-bottles"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "milk-bottles",
+    "name": "Plastic milk bottles",
+    "synonyms": [
+      "milk jug",
+      "milk container"
+    ],
+    "verdict": "blue",
+    "reason": "Plastic bottles from food and drink go in the blue bag.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine."
+    ],
+    "related": [
+      "milk-cartons"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "toiletry-bottles",
+    "name": "Shampoo and shower gel bottles",
+    "synonyms": [
+      "shampoo",
+      "conditioner",
+      "shower gel",
+      "bubble bath",
+      "hand soap",
+      "body wash"
+    ],
+    "verdict": "blue",
+    "reason": "Bottles from toiletries go in the blue bag.",
+    "tips": [
+      "Remove pump dispenser tops and put them in the blue bag too.",
+      "Give it a quick rinse. Used washing-up water is fine."
+    ],
+    "related": [
+      "trigger-sprays"
+    ],
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "cleaning-bottles",
+    "name": "Cleaning product bottles",
+    "synonyms": [
+      "bleach bottle",
+      "washing up liquid",
+      "fabric conditioner",
+      "laundry liquid",
+      "detergent bottle",
+      "spray cleaner"
+    ],
+    "verdict": "blue",
+    "reason": "Bottles from cleaning products go in the blue bag.",
+    "tips": [
+      "Make sure it is empty.",
+      "Trigger spray tops go in the blue bag too."
+    ],
+    "related": [
+      "trigger-sprays"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "trigger-sprays",
+    "name": "Trigger spray and pump tops",
+    "synonyms": [
+      "pump dispenser",
+      "spray top",
+      "soap pump"
+    ],
+    "verdict": "blue",
+    "reason": "Guernsey Waste asks you to take these off and put them in your blue bag.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "yoghurt-pots",
+    "name": "Yoghurt pots",
+    "synonyms": [
+      "yogurt pot",
+      "dessert pot",
+      "custard pot"
+    ],
+    "verdict": "blue",
+    "reason": "Plastic pots from food go in the blue bag, but the peel-off lid does not.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine."
+    ],
+    "parts": [
+      {
+        "part": "Pot, rinsed",
+        "verdict": "blue"
+      },
+      {
+        "part": "Peel-off lid",
+        "verdict": "black"
+      }
+    ],
+    "related": [
+      "peel-off-lids"
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "tubs",
+    "name": "Margarine, butter and ice cream tubs",
+    "synonyms": [
+      "butter tub",
+      "spread tub",
+      "ice cream tub",
+      "takeaway tub"
+    ],
+    "verdict": "blue",
+    "reason": "Plastic tubs from food go in the blue bag.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine.",
+      "Plastic lids can go in too."
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "punnets",
+    "name": "Fruit and veg punnets",
+    "synonyms": [
+      "strawberry punnet",
+      "tomato punnet",
+      "grape tray",
+      "mushroom tray"
+    ],
+    "verdict": "blue",
+    "reason": "Plastic trays and pots from food go in the blue bag, unless they are black plastic.",
+    "parts": [
+      {
+        "part": "Clear or coloured punnet",
+        "verdict": "blue"
+      },
+      {
+        "part": "Black plastic punnet",
+        "verdict": "black"
+      },
+      {
+        "part": "Film lid or bag",
+        "verdict": "black"
+      }
+    ],
+    "related": [
+      "black-plastic"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "ready-meal-trays",
+    "name": "Ready meal trays",
+    "synonyms": [
+      "microwave meal tray",
+      "meal tray"
+    ],
+    "verdict": "blue",
+    "reason": "The plastic tray can go in the blue bag once rinsed. The film you peel off cannot, and nor can black trays.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine."
+    ],
+    "parts": [
+      {
+        "part": "Plastic tray, rinsed (not black)",
+        "verdict": "blue"
+      },
+      {
+        "part": "Peel-off film",
+        "verdict": "black"
+      },
+      {
+        "part": "Black plastic tray",
+        "verdict": "black"
+      }
+    ],
+    "related": [
+      "peel-off-lids",
+      "black-plastic",
+      "foil-trays"
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "meat-trays",
+    "name": "Meat and fish trays",
+    "synonyms": [
+      "chicken tray",
+      "mince tray",
+      "fish tray",
+      "bacon packet"
+    ],
+    "verdict": "blue",
+    "reason": "Plastic food trays go in the blue bag once rinsed. The peel-off film goes in the black bag.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine."
+    ],
+    "parts": [
+      {
+        "part": "Plastic tray, rinsed (not black)",
+        "verdict": "blue"
+      },
+      {
+        "part": "Peel-off film",
+        "verdict": "black"
+      },
+      {
+        "part": "Black plastic tray",
+        "verdict": "black"
+      }
+    ],
+    "related": [
+      "peel-off-lids",
+      "black-plastic"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "black-plastic",
+    "name": "Black plastic trays and pots",
+    "synonyms": [
+      "black tray",
+      "black pot",
+      "black punnet",
+      "black ready meal tray",
+      "black plastic"
+    ],
+    "verdict": "black",
+    "reason": "There is no market for recycling black plastic, and it causes problems sorting the good plastics.",
+    "label": "Black plastic packaging can carry a recycling symbol. Guernsey's blue bag still cannot take it.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Household recycling and bin collections",
+      "url": "https://www.gov.gg/mybinnight"
+    }
+  },
+  {
+    "id": "food-tins",
+    "name": "Food tins",
+    "synonyms": [
+      "tin can",
+      "bean tin",
+      "soup tin",
+      "tuna tin",
+      "tomato tin",
+      "can"
+    ],
+    "verdict": "blue",
+    "reason": "Tins and cans go in the blue bag.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine.",
+      "Lids from tins can go in too."
+    ],
+    "related": [
+      "pet-food-tins"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "drinks-cans",
+    "name": "Drinks cans",
+    "synonyms": [
+      "beer can",
+      "coke can",
+      "fizzy drink can",
+      "aluminium can",
+      "energy drink can"
+    ],
+    "verdict": "blue",
+    "reason": "Empty food and drink cans go in the blue bag.",
+    "tips": [
+      "Squash it to save space."
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "pet-food-tins",
+    "name": "Pet food tins",
+    "synonyms": [
+      "dog food tin",
+      "cat food tin"
+    ],
+    "verdict": "blue",
+    "reason": "Tins go in the blue bag. Pet food pouches do not.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine."
+    ],
+    "related": [
+      "pet-food-pouches"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "aerosols",
+    "name": "Aerosols",
+    "synonyms": [
+      "deodorant",
+      "hairspray",
+      "spray can",
+      "furniture polish",
+      "air freshener",
+      "shaving foam"
+    ],
+    "verdict": "blue",
+    "reason": "Empty aerosols go in the blue bag, with their plastic lids.",
+    "tips": [
+      "Make sure it is empty.",
+      "Leave the plastic lid on."
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "foil",
+    "name": "Aluminium foil",
+    "synonyms": [
+      "tin foil",
+      "kitchen foil",
+      "baking foil"
+    ],
+    "verdict": "blue",
+    "reason": "Clean aluminium foil goes in the blue bag.",
+    "tips": [
+      "Wipe or rinse off food first. Scrunch it into a ball."
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "foil-trays",
+    "name": "Foil trays and containers",
+    "synonyms": [
+      "foil takeaway container",
+      "mince pie tray",
+      "pie tin",
+      "aluminium tray"
+    ],
+    "verdict": "blue",
+    "reason": "Clean aluminium containers go in the blue bag.",
+    "tips": [
+      "Give it a quick rinse. Used washing-up water is fine."
+    ],
+    "source": {
+      "name": "St Peter Port Parish: refuse and recycling",
+      "url": "https://www.stpeterport.gg/refuse-and-recycling"
+    }
+  },
+  {
+    "id": "bottle-tops",
+    "name": "Bottle tops and lids",
+    "synonyms": [
+      "bottle cap",
+      "jar lid",
+      "metal lid",
+      "screw cap",
+      "plastic lid"
+    ],
+    "verdict": "blue",
+    "reason": "Plastic and metal bottle tops and lids go in the blue bag.",
+    "related": [
+      "glass-jars"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "milk-cartons",
+    "name": "Milk cartons",
+    "synonyms": [
+      "milk carton",
+      "tetra pak",
+      "tetrapak"
+    ],
+    "verdict": "blue",
+    "reason": "Cartons go in the blue bag with plastics and cans, not in the clear bag with paper.",
+    "label": "They look like card, but they must not go in the clear bag.",
+    "related": [
+      "juice-cartons",
+      "milk-bottles"
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "juice-cartons",
+    "name": "Juice cartons",
+    "synonyms": [
+      "orange juice carton",
+      "tetra pak",
+      "drinks carton",
+      "carton"
+    ],
+    "verdict": "blue",
+    "reason": "Cartons go in the blue bag with plastics and cans, not in the clear bag with paper.",
+    "related": [
+      "milk-cartons",
+      "food-cartons"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "food-cartons",
+    "name": "Soup and food cartons",
+    "synonyms": [
+      "soup carton",
+      "chopped tomato carton",
+      "custard carton",
+      "stock carton"
+    ],
+    "verdict": "blue",
+    "reason": "Cartons go in the blue bag with plastics and cans, not in the clear bag with paper.",
+    "related": [
+      "juice-cartons"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "newspapers",
+    "name": "Newspapers",
+    "synonyms": [
+      "newspaper",
+      "paper"
+    ],
+    "verdict": "clear",
+    "reason": "Paper goes in the clear bag.",
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "magazines",
+    "name": "Magazines",
+    "synonyms": [
+      "magazine",
+      "brochure",
+      "catalogue"
+    ],
+    "verdict": "clear",
+    "reason": "Paper goes in the clear bag.",
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "envelopes",
+    "name": "Envelopes",
+    "synonyms": [
+      "window envelope",
+      "letter"
+    ],
+    "verdict": "clear",
+    "reason": "Envelopes go in the clear bag. There is no need to cut out the windows.",
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "printer-paper",
+    "name": "Office and printer paper",
+    "synonyms": [
+      "office paper",
+      "a4 paper",
+      "letters",
+      "paperwork"
+    ],
+    "verdict": "clear",
+    "reason": "Paper goes in the clear bag.",
+    "related": [
+      "shredded-paper"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "shredded-paper",
+    "name": "Shredded paper",
+    "synonyms": [
+      "shreddings"
+    ],
+    "verdict": "clear",
+    "reason": "Shredded paper can go in the clear bag.",
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "junk-mail",
+    "name": "Junk mail and leaflets",
+    "synonyms": [
+      "leaflet",
+      "flyer",
+      "takeaway menu"
+    ],
+    "verdict": "clear",
+    "reason": "Paper goes in the clear bag.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "cardboard-boxes",
+    "name": "Cardboard boxes",
+    "synonyms": [
+      "cardboard",
+      "parcel box",
+      "amazon box",
+      "delivery box",
+      "shoe box"
+    ],
+    "verdict": "clear",
+    "reason": "Cardboard packaging goes in the clear bag, as long as it fits in the bag.",
+    "tips": [
+      "Flatten boxes to save space.",
+      "Boxes too big for the bag can go free of charge to Longue Hougue as bulky cardboard."
+    ],
+    "related": [
+      "pizza-boxes"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "cereal-boxes",
+    "name": "Cereal boxes",
+    "synonyms": [
+      "cereal box",
+      "cornflakes box",
+      "food box"
+    ],
+    "verdict": "clear",
+    "reason": "The cardboard box goes in the clear bag. The plastic bag inside goes in the black bag.",
+    "parts": [
+      {
+        "part": "Cardboard box",
+        "verdict": "clear"
+      },
+      {
+        "part": "Inner plastic bag",
+        "verdict": "black"
+      }
+    ],
+    "related": [
+      "cereal-bags"
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "card-tubes",
+    "name": "Toilet and kitchen roll tubes",
+    "synonyms": [
+      "toilet roll tube",
+      "loo roll",
+      "kitchen roll tube",
+      "cardboard tube"
+    ],
+    "verdict": "clear",
+    "reason": "These are cardboard, so they go in the clear bag.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "egg-boxes",
+    "name": "Cardboard egg boxes",
+    "synonyms": [
+      "egg box",
+      "egg carton"
+    ],
+    "verdict": "clear",
+    "reason": "Cardboard packaging goes in the clear bag.",
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "wrapping-paper",
+    "name": "Wrapping paper",
+    "synonyms": [
+      "gift wrap",
+      "christmas wrapping",
+      "wrapping"
+    ],
+    "verdict": "clear",
+    "reason": "Give it a scrunch. Plain paper that stays scrunched can go in the clear bag. If it springs back, or has glitter or foil on it, it goes in the black bag.",
+    "tips": [
+      "If in doubt, use the black bag. Glitter and foil can get a whole load of paper rejected."
+    ],
+    "parts": [
+      {
+        "part": "Plain paper that stays scrunched",
+        "verdict": "clear"
+      },
+      {
+        "part": "Glitter, foil, or springs back",
+        "verdict": "black"
+      }
+    ],
+    "top": true,
+    "seasonal": "christmas",
+    "source": {
+      "name": "Vale Douzaine: wrapping paper scrunch test",
+      "url": "https://valeparish.gg/news/bin-night-arrangements-for-xmas-and-new-year-2025"
+    }
+  },
+  {
+    "id": "pizza-boxes",
+    "name": "Takeaway pizza boxes",
+    "synonyms": [
+      "pizza box",
+      "greasy cardboard"
+    ],
+    "verdict": "black",
+    "reason": "Food and grease spoil paper and card for recycling.",
+    "related": [
+      "cardboard-boxes"
+    ],
+    "source": {
+      "name": "gov.gg: Household recycling and bin collections",
+      "url": "https://www.gov.gg/mybinnight"
+    }
+  },
+  {
+    "id": "chip-paper",
+    "name": "Chip paper and greasy paper",
+    "synonyms": [
+      "chip wrapper",
+      "greasy paper",
+      "fish and chip paper"
+    ],
+    "verdict": "black",
+    "reason": "Food and grease spoil paper and card for recycling.",
+    "source": {
+      "name": "gov.gg: Household recycling and bin collections",
+      "url": "https://www.gov.gg/mybinnight"
+    }
+  },
+  {
+    "id": "tissues",
+    "name": "Tissues and kitchen roll",
+    "synonyms": [
+      "tissue",
+      "kitchen roll",
+      "paper towel",
+      "napkin",
+      "serviette"
+    ],
+    "verdict": "black",
+    "reason": "Tissues and kitchen roll cannot go in the clear bag.",
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "glass-bottles",
+    "name": "Glass bottles",
+    "synonyms": [
+      "wine bottle",
+      "beer bottle",
+      "spirits bottle",
+      "gin bottle",
+      "glass"
+    ],
+    "verdict": "glass",
+    "reason": "Glass bottles of any colour go in the glass bag.",
+    "tips": [
+      "Rinse it out first."
+    ],
+    "related": [
+      "bottle-tops"
+    ],
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "glass-jars",
+    "name": "Glass jars",
+    "synonyms": [
+      "jam jar",
+      "sauce jar",
+      "coffee jar",
+      "pickle jar"
+    ],
+    "verdict": "glass",
+    "reason": "Glass jars of any colour go in the glass bag.",
+    "tips": [
+      "Rinse it out first.",
+      "Put the metal lid in the blue bag."
+    ],
+    "related": [
+      "bottle-tops"
+    ],
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "drinking-glasses",
+    "name": "Drinking glasses",
+    "synonyms": [
+      "wine glass",
+      "tumbler",
+      "broken glass",
+      "pint glass"
+    ],
+    "verdict": "hwrc",
+    "reason": "Drinking glasses cannot go in the glass bag, but Longue Hougue takes them.",
+    "tips": [
+      "Wrap broken glass safely before you take it."
+    ],
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "pyrex",
+    "name": "Pyrex and ovenproof dishes",
+    "synonyms": [
+      "pyrex",
+      "oven dish",
+      "casserole dish",
+      "baking dish"
+    ],
+    "verdict": "hwrc",
+    "reason": "Pyrex cannot go in the glass bag, but Longue Hougue takes it.",
+    "source": {
+      "name": "gov.gg: Household recycling and bin collections",
+      "url": "https://www.gov.gg/mybinnight"
+    }
+  },
+  {
+    "id": "window-glass",
+    "name": "Window glass",
+    "synonyms": [
+      "pane",
+      "plate glass"
+    ],
+    "verdict": "hwrc",
+    "reason": "Window glass cannot go in the glass bag. Longue Hougue takes plate glass.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "vases",
+    "name": "Glass vases",
+    "synonyms": [
+      "vase"
+    ],
+    "verdict": "hwrc",
+    "reason": "Vases cannot go in the glass bag. Longue Hougue takes them.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "crockery",
+    "name": "Crockery, mugs and plates",
+    "synonyms": [
+      "mug",
+      "plate",
+      "bowl",
+      "ceramics",
+      "china",
+      "cup"
+    ],
+    "verdict": "hwrc",
+    "reason": "Crockery cannot go in the glass bag. Longue Hougue takes ceramics as inert waste, free up to one 90-litre bag per visit.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "plate-scrapings",
+    "name": "Plate scrapings and leftovers",
+    "synonyms": [
+      "leftovers",
+      "food waste",
+      "scraps",
+      "cooked food"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "tea-bags",
+    "name": "Tea bags",
+    "synonyms": [
+      "teabag",
+      "tea leaves"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "coffee-grounds",
+    "name": "Coffee grounds",
+    "synonyms": [
+      "coffee",
+      "coffee grinds"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "fruit-veg",
+    "name": "Fruit and veg peelings",
+    "synonyms": [
+      "peelings",
+      "banana skin",
+      "apple core",
+      "potato peel",
+      "vegetables",
+      "fruit"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "bread",
+    "name": "Bread and pastries",
+    "synonyms": [
+      "toast",
+      "crusts",
+      "cake",
+      "pastry"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "meat-bones",
+    "name": "Meat and bones",
+    "synonyms": [
+      "bones",
+      "chicken carcass",
+      "raw meat",
+      "cooked meat",
+      "turkey"
+    ],
+    "verdict": "food",
+    "reason": "Raw and cooked meat, including bones, can go in your caddy.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "fish",
+    "name": "Fish",
+    "synonyms": [
+      "fish bones",
+      "fish skin"
+    ],
+    "verdict": "food",
+    "reason": "Raw and cooked fish can go in your caddy.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "dairy",
+    "name": "Dairy",
+    "synonyms": [
+      "cheese",
+      "yoghurt",
+      "yogurt",
+      "butter"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "egg-shells",
+    "name": "Egg shells",
+    "synonyms": [
+      "eggshell",
+      "eggs"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "rice-pasta",
+    "name": "Rice, pasta and beans",
+    "synonyms": [
+      "rice",
+      "pasta",
+      "beans",
+      "noodles"
+    ],
+    "verdict": "food",
+    "reason": "All food waste can go in your caddy. It is turned into electricity and fertiliser.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "out-of-date-food",
+    "name": "Out-of-date and mouldy food",
+    "synonyms": [
+      "mouldy food",
+      "expired food",
+      "old food",
+      "ready meal"
+    ],
+    "verdict": "food",
+    "reason": "Mouldy or out-of-date food can go in your caddy once it is out of its packaging.",
+    "tips": [
+      "Take it out of the packaging first. The packaging goes in the right bag on its own."
+    ],
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "crisp-packets",
+    "name": "Crisp packets",
+    "synonyms": [
+      "crisps",
+      "crisp bag",
+      "chip bag",
+      "snack bag"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "label": "Packs printed for the UK may say they can be recycled with bags at large supermarkets. That does not apply to Guernsey's kerbside bags.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "carrier-bags",
+    "name": "Carrier bags",
+    "synonyms": [
+      "plastic bag",
+      "shopping bag",
+      "bag for life",
+      "supermarket bag"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "tips": [
+      "Better still, reuse them."
+    ],
+    "label": "Packs printed for the UK may say they can be recycled with bags at large supermarkets. That does not apply to Guernsey's kerbside bags.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "bread-bags",
+    "name": "Bread bags",
+    "synonyms": [
+      "bread bag",
+      "loaf bag"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "label": "Packs printed for the UK may say they can be recycled with bags at large supermarkets. That does not apply to Guernsey's kerbside bags.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "pet-food-pouches",
+    "name": "Pet food pouches",
+    "synonyms": [
+      "cat food pouch",
+      "dog food pouch",
+      "pouch"
+    ],
+    "verdict": "black",
+    "reason": "Pet food pouches cannot be recycled in the kerbside bags.",
+    "related": [
+      "pet-food-tins"
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "peel-off-lids",
+    "name": "Peel-off lids and film",
+    "synonyms": [
+      "film lid",
+      "plastic film",
+      "yoghurt lid",
+      "ready meal film",
+      "lidding film"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "related": [
+      "yoghurt-pots",
+      "ready-meal-trays"
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "cling-film",
+    "name": "Cling film",
+    "synonyms": [
+      "clingfilm",
+      "food wrap",
+      "saran wrap"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "wrappers",
+    "name": "Chocolate, sweet and biscuit wrappers",
+    "synonyms": [
+      "chocolate wrapper",
+      "biscuit wrapper",
+      "sweet wrapper",
+      "crisp wrapper",
+      "snack wrapper",
+      "flow wrap"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "cereal-bags",
+    "name": "Cereal bags",
+    "synonyms": [
+      "cereal liner",
+      "inner bag"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "related": [
+      "cereal-boxes"
+    ],
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "salad-bags",
+    "name": "Salad, veg and frozen food bags",
+    "synonyms": [
+      "salad bag",
+      "frozen peas bag",
+      "vegetable bag",
+      "frozen food bag"
+    ],
+    "verdict": "black",
+    "reason": "Thin plastic film tangles in the sorting machines and causes breakdowns, so it counts as general waste.",
+    "label": "Packs printed for the UK may say they can be recycled with bags at large supermarkets. That does not apply to Guernsey's kerbside bags.",
+    "source": {
+      "name": "gov.gg: Household recycling and bin collections",
+      "url": "https://www.gov.gg/mybinnight"
+    }
+  },
+  {
+    "id": "bubble-wrap",
+    "name": "Bubble wrap and polythene",
+    "synonyms": [
+      "bubblewrap",
+      "polythene",
+      "plastic sheeting",
+      "packing plastic"
+    ],
+    "verdict": "black",
+    "reason": "These cannot go in the blue bag. Clean, clear bubble wrap and polythene can be recycled at Longue Hougue; anything else goes in the black bag.",
+    "parts": [
+      {
+        "part": "Clean and clear",
+        "verdict": "hwrc"
+      },
+      {
+        "part": "Dirty or coloured",
+        "verdict": "black"
+      }
+    ],
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  },
+  {
+    "id": "polystyrene",
+    "name": "Polystyrene",
+    "synonyms": [
+      "styrofoam",
+      "packing foam",
+      "polystyrene packaging"
+    ],
+    "verdict": "black",
+    "reason": "Polystyrene packaging cannot be recycled in the kerbside bags.",
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "nappies",
+    "name": "Nappies",
+    "synonyms": [
+      "nappy",
+      "diaper"
+    ],
+    "verdict": "black",
+    "reason": "Nappies are general waste.",
+    "tips": [
+      "Guernsey Waste offers a subsidy for real (reusable) nappies: gov.gg/realnappies."
+    ],
+    "source": {
+      "name": "gov.gg: Household recycling and bin collections",
+      "url": "https://www.gov.gg/mybinnight"
+    }
+  },
+  {
+    "id": "batteries",
+    "name": "Batteries",
+    "synonyms": [
+      "battery",
+      "aa battery",
+      "button battery",
+      "car battery"
+    ],
+    "verdict": "hwrc",
+    "reason": "Batteries and electrical items are a fire and damage hazard at the processing stage, so they must never go in any kerbside bag.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "vapes",
+    "name": "Vapes",
+    "synonyms": [
+      "vape",
+      "e-cigarette",
+      "disposable vape",
+      "vape pen"
+    ],
+    "verdict": "special",
+    "reason": "Vapes contain batteries, which are a fire risk once crushed with other waste. Never put them in any kerbside bag.",
+    "tips": [
+      "Guernsey Waste lists vapes among items with separate recycling facilities. Ask at Longue Hougue or call 01481 221234."
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "small-electricals",
+    "name": "Small electricals",
+    "synonyms": [
+      "kettle",
+      "toaster",
+      "hairdryer",
+      "microwave",
+      "laptop",
+      "computer",
+      "electric toothbrush",
+      "phone charger"
+    ],
+    "verdict": "hwrc",
+    "reason": "Batteries and electrical items are a fire and damage hazard at the processing stage, so they must never go in any kerbside bag. Small electricals are free to drop off.",
+    "tips": [
+      "Take batteries out first if you can, or hand the item to staff."
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "christmas-lights",
+    "name": "Christmas lights",
+    "synonyms": [
+      "fairy lights",
+      "led lights",
+      "string lights"
+    ],
+    "verdict": "hwrc",
+    "reason": "Batteries and electrical items are a fire and damage hazard at the processing stage, so they must never go in any kerbside bag.",
+    "seasonal": "christmas",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "mobile-phones",
+    "name": "Mobile phones",
+    "synonyms": [
+      "phone",
+      "smartphone",
+      "tablet"
+    ],
+    "verdict": "hwrc",
+    "reason": "Batteries and electrical items are a fire and damage hazard at the processing stage, so they must never go in any kerbside bag.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "cables",
+    "name": "Electrical cables",
+    "synonyms": [
+      "cable",
+      "wire",
+      "lead",
+      "charger cable"
+    ],
+    "verdict": "hwrc",
+    "reason": "Longue Hougue recycles electrical cable.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "large-appliances",
+    "name": "Fridges, freezers, washing machines and cookers",
+    "synonyms": [
+      "fridge",
+      "freezer",
+      "washing machine",
+      "tumble dryer",
+      "dishwasher",
+      "oven",
+      "cooker"
+    ],
+    "verdict": "hwrc",
+    "reason": "Large appliances are recycled at Longue Hougue. A charge applies; see gov.gg/HWRC for the current rates.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "tvs",
+    "name": "TVs and monitors",
+    "synonyms": [
+      "tv",
+      "television",
+      "monitor",
+      "screen"
+    ],
+    "verdict": "hwrc",
+    "reason": "TVs and screens are recycled at Longue Hougue. A charge applies; see gov.gg/HWRC.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "light-bulbs",
+    "name": "Light bulbs",
+    "synonyms": [
+      "bulb",
+      "fluorescent tube",
+      "energy saving bulb",
+      "lightbulb"
+    ],
+    "verdict": "hwrc",
+    "reason": "Fluorescent tubes and low-energy bulbs are recycled at Longue Hougue.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "cds-dvds",
+    "name": "CDs and DVDs",
+    "synonyms": [
+      "cd",
+      "dvd",
+      "disc",
+      "blu-ray"
+    ],
+    "verdict": "hwrc",
+    "reason": "CDs and DVDs cannot go in the kerbside bags. Longue Hougue recycles them.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "video-tapes",
+    "name": "Video tapes",
+    "synonyms": [
+      "vhs",
+      "video",
+      "cassette"
+    ],
+    "verdict": "hwrc",
+    "reason": "VHS tapes are taken for disposal at Longue Hougue. A charge applies.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "clothes",
+    "name": "Clothes and textiles",
+    "synonyms": [
+      "clothing",
+      "textiles",
+      "fabric",
+      "towels",
+      "bedding",
+      "curtains"
+    ],
+    "verdict": "hwrc",
+    "reason": "Clothes and textiles cannot go in the kerbside bags. Longue Hougue recycles them; please bag them first.",
+    "tips": [
+      "Good-condition clothes can go to a charity shop."
+    ],
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "shoes",
+    "name": "Shoes",
+    "synonyms": [
+      "trainers",
+      "boots"
+    ],
+    "verdict": "hwrc",
+    "reason": "Longue Hougue recycles shoes with clothing and textiles.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "toys",
+    "name": "Toys",
+    "synonyms": [
+      "plastic toys",
+      "toy",
+      "lego",
+      "kids toys"
+    ],
+    "verdict": "hwrc",
+    "reason": "Only bottles, tubs, trays and pots from food, drink, toiletries and cleaning products go in the blue bag. Other hard plastics are recycled separately at Longue Hougue.",
+    "tips": [
+      "Toys in good condition can go to a charity, or to the Reuse Centre at Longue Hougue.",
+      "Electronic toys have batteries: take those out first."
+    ],
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "coat-hangers",
+    "name": "Plastic coat hangers",
+    "synonyms": [
+      "hanger",
+      "clothes hanger"
+    ],
+    "verdict": "hwrc",
+    "reason": "Only bottles, tubs, trays and pots from food, drink, toiletries and cleaning products go in the blue bag. Other hard plastics are recycled separately at Longue Hougue.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "washing-up-bowls",
+    "name": "Washing-up bowls and buckets",
+    "synonyms": [
+      "washing up bowl",
+      "bucket",
+      "laundry basket",
+      "storage box",
+      "plastic box"
+    ],
+    "verdict": "hwrc",
+    "reason": "Only bottles, tubs, trays and pots from food, drink, toiletries and cleaning products go in the blue bag. Other hard plastics are recycled separately at Longue Hougue.",
+    "top": true,
+    "source": {
+      "name": "gov.gg: Let's get it right, Guernsey",
+      "url": "https://www.gov.gg/letsgetitright"
+    }
+  },
+  {
+    "id": "plant-pots",
+    "name": "Plastic plant pots",
+    "synonyms": [
+      "plant pot",
+      "flower pot",
+      "seed tray"
+    ],
+    "verdict": "hwrc",
+    "reason": "Only bottles, tubs, trays and pots from food, drink, toiletries and cleaning products go in the blue bag. Other hard plastics are recycled separately at Longue Hougue.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "printer-cartridges",
+    "name": "Printer cartridges",
+    "synonyms": [
+      "ink cartridge",
+      "toner"
+    ],
+    "verdict": "hwrc",
+    "reason": "Longue Hougue recycles printer cartridges free of charge.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "scrap-metal",
+    "name": "Pots, pans and cutlery",
+    "synonyms": [
+      "saucepan",
+      "frying pan",
+      "cutlery",
+      "tools",
+      "scrap metal",
+      "metal"
+    ],
+    "verdict": "hwrc",
+    "reason": "These are scrap metal. Longue Hougue takes metal free of charge.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "cooking-oil",
+    "name": "Cooking oil",
+    "synonyms": [
+      "oil",
+      "chip fat",
+      "frying oil",
+      "motor oil"
+    ],
+    "verdict": "hwrc",
+    "reason": "Longue Hougue recycles cooking and motor oil.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "paint",
+    "name": "Paint",
+    "synonyms": [
+      "paint tin",
+      "emulsion"
+    ],
+    "verdict": "hwrc",
+    "reason": "Paint is taken for disposal at Longue Hougue. A charge applies.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "water-filters",
+    "name": "Water filter cartridges",
+    "synonyms": [
+      "brita filter",
+      "water filter"
+    ],
+    "verdict": "hwrc",
+    "reason": "Longue Hougue recycles Brita water filters.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "mattresses",
+    "name": "Mattresses",
+    "synonyms": [
+      "mattress",
+      "bed"
+    ],
+    "verdict": "hwrc",
+    "reason": "Mattresses are recycled at Longue Hougue. A charge applies.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "furniture",
+    "name": "Furniture",
+    "synonyms": [
+      "sofa",
+      "chair",
+      "table",
+      "wardrobe",
+      "settee"
+    ],
+    "verdict": "hwrc",
+    "reason": "Furniture in good condition can go to the Reuse Centre at Longue Hougue. Charges apply to large items and to furniture taken for disposal.",
+    "tips": [
+      "Try a charity, bisi.gg or tig.gg first."
+    ],
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "bicycles",
+    "name": "Bicycles",
+    "synonyms": [
+      "bike",
+      "bicycle"
+    ],
+    "verdict": "hwrc",
+    "reason": "Longue Hougue recycles bicycles.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "gas-bottles",
+    "name": "Gas bottles",
+    "synonyms": [
+      "gas cylinder",
+      "camping gas",
+      "patio gas"
+    ],
+    "verdict": "hwrc",
+    "reason": "Longue Hougue takes gas cylinders, except welding gas.",
+    "source": {
+      "name": "gov.gg: Household Waste & Recycling Centre",
+      "url": "https://gov.gg/HWRC"
+    }
+  },
+  {
+    "id": "garden-waste",
+    "name": "Garden waste",
+    "synonyms": [
+      "grass cuttings",
+      "hedge trimmings",
+      "leaves",
+      "branches",
+      "weeds"
+    ],
+    "verdict": "green",
+    "reason": "Garden waste cannot go in the black bag. Take it to the Green Waste Site at Chouet.",
+    "source": {
+      "name": "Guernsey Waste kerbside recycling guide (PDF)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+    }
+  }
+]

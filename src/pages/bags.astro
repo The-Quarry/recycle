@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+
+const bags = [
+  {
+    v: 'blue', name: 'Blue bag: plastics, tins and cartons',
+    yes: ['Plastic bottles, tubs, trays and pots from food, drink, toiletries and cleaning products', 'Plastic and metal bottle tops and lids', 'Food and drink cans and tins', 'Empty aerosols, with their plastic lids', 'Clean aluminium foil and foil trays', 'Milk, juice and soup cartons', 'Trigger spray and pump tops'],
+    no: ['Carrier bags, bread bags and cling film', 'Peel-off lids and film', 'Crisp packets, sweet and biscuit wrappers, cereal bags', 'Pet food pouches', 'Black plastic', 'Polythene, bubble wrap and polystyrene', 'Toys and other hard household plastics', 'Dirty containers: rinse them first'],
+  },
+  {
+    v: 'clear', name: 'Clear bag: paper and cardboard',
+    yes: ['Newspapers and magazines', 'Envelopes (windows can stay in)', 'Office paper, junk mail and shredded paper', 'Cardboard and thin card that fits in the bag', 'Plain wrapping paper that stays scrunched'],
+    no: ['Milk, juice and soup cartons (blue bag)', 'Tissues, kitchen roll and paper towels', 'Paper or card with food on it, such as pizza boxes', 'Wrapping paper with glitter or foil'],
+  },
+  {
+    v: 'glass', name: 'Glass bag: bottles and jars',
+    yes: ['Glass bottles and jars of any colour, rinsed'],
+    no: ['Drinking glasses', 'Window glass', 'Pyrex and ovenproof dishes', 'Crockery'],
+  },
+  {
+    v: 'food', name: 'Food caddy: all food waste',
+    yes: ['Plate scrapings and leftovers', 'Fruit and veg peelings', 'Raw and cooked meat, fish and bones', 'Bread, dairy, rice and pasta', 'Tea bags, coffee grounds and egg shells', 'Mouldy or out-of-date food, out of its packaging'],
+    no: ['Packaging: take the food out first'],
+  },
+  {
+    v: 'black', name: 'Black bag: general waste',
+    yes: ['Everything that cannot be recycled at the kerbside, such as crisp packets, film, pouches, polystyrene, black plastic and nappies'],
+    no: ['Anything that fits in your recycling bags or caddy', 'Garden waste', 'Batteries, vapes and electrical items'],
+  },
+];
+---
+<Base title="What goes in each bag? | Guernsey recycling checker" description="Guernsey's five kerbside containers and what goes in each, from Guernsey Waste's guidance." heading="What goes in each bag">
+  <a class="back" href="/">← Check an item</a>
+  <section>
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/u-ZB6cjJkrs" title="Let's get it right, Guernsey: Guernsey Waste campaign video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="small muted">Video: Guernsey Waste, <a href="https://www.gov.gg/letsgetitright">Let's get it right, Guernsey</a>.</p>
+  </section>
+
+  {bags.map((b) => (
+    <section class="bag">
+      <h2 class={`v-${b.v}`}>{b.name}</h2>
+      <div class="cols">
+        <div><h3>Yes</h3><ul>{b.yes.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h3>No</h3><ul>{b.no.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+    </section>
+  ))}
+
+  <section class="card">
+    <h2>Never in a kerbside bag</h2>
+    <p>Take these to the Household Waste &amp; Recycling Centre at Longue Hougue: batteries, vapes, mobile phones and electrical items, light bulbs, CDs and DVDs, clothes and textiles, printer cartridges, scrap metal, toys and other hard household plastics, and crockery. Some items carry a charge.</p>
+    <p class="small" style="margin-bottom:0">Longue Hougue is open 8am to 4pm Monday to Saturday (closed all day Thursday) and 8am to noon on Sunday, and closed on bank holidays. <a href="https://gov.gg/HWRC">Times, charges and the full list on gov.gg</a>. Garden waste goes to the Green Waste Site at Chouet.</p>
+  </section>
+
+  <p class="small muted">Sources: <a href="https://www.gov.gg/letsgetitright">gov.gg: Let's get it right, Guernsey</a>; <a href="https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0">Guernsey Waste kerbside recycling guide</a>; <a href="https://gov.gg/HWRC">gov.gg: Household Waste &amp; Recycling Centre</a>.</p>
+</Base>
