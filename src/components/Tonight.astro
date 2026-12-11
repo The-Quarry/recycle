@@ -1,0 +1,128 @@
+---
+import schedule from '../data/schedule.json';
+const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+---
+<section class="card tonight" aria-labelledby="tonight-h" data-tonight>
+  <h2 id="tonight-h" class="sr-only">What goes out tonight</h2>
+  <div data-out></div>
+
+  <form data-setup hidden>
+    <p class="label">Your bin night</p>
+    <p class="small muted" style="margin:0">Tell us your parish and the night you put your bags out. It is saved on this device only.</p>
+    <div class="row">
+      <label>Parish
+        <select name="parish" required>
+          <option value="">Choose…</option>
+          {schedule.parishes.map((p) => <option value={p.id}>{p.name}</option>)}
+        </select>
+      </label>
+      <label>Night you put bags out
+        <select name="night" required>
+          <option value="">Choose…</option>
+          {nights.map((n, i) => <option value={i}>{n}</option>)}
+        </select>
+      </label>
+    </div>
+    <div><button class="btn solid" type="submit">Show my bags</button></div>
+    <p class="small muted" style="margin:0">Don't know your night? <a href="https://www.gov.gg/mybinnight">Look up your address on gov.gg</a>.</p>
+  </form>
+
+  <noscript>
+    <p class="small">Blue and clear weeks alternate across the island, Sunday to Saturday. In St Peter Port and St Sampson, the blue bag goes out with food and general waste, and the clear bag with food and glass. In all other parishes, the blue bag goes out with food and glass, and the clear bag with food and general waste. <a href="https://www.gov.gg/mybinnight">Check your address on gov.gg</a>.</p>
+  </noscript>
+</section>
+
+<script>
+  import schedule from '../data/schedule.json';
+  import { VERDICTS } from '../lib/verdicts.js';
+  import { upcoming, weekColour, weekStart, activeNotices, beyondConfirmed, parishById, toDay } from '../lib/schedule.js';
+
+  const KEY = 'recycle:v1';
+  const root = document.querySelector<HTMLElement>('[data-tonight]')!;
+  const out = root.querySelector<HTMLElement>('[data-out]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-setup]')!;
+
+  const fmt = (day: number, opts: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...opts }).format(new Date(day));
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
+  }
+  function save(v: unknown) {
+    try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch { /* storage blocked */ }
+  }
+
+  function el(tag: string, cls?: string, text?: string) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function chips(bags: string[]) {
+    const wrap = el('div', 'bags');
+    for (const b of bags) wrap.append(el('span', `v v-${b}`, VERDICTS[b as keyof typeof VERDICTS].label));
+    return wrap;
+  }
+  function whenLabel(day: number, today: number) {
+    if (day === today) return 'Tonight';
+    if (day === today + 86400000) return 'Tomorrow night';
+    return fmt(day, { weekday: 'long' }) + ' night, ' + fmt(day, { day: 'numeric', month: 'long' });
+  }
+
+  function render() {
+    const today = toDay(new Date());
+    const prefs = read();
+    out.replaceChildren();
+
+    for (const n of activeNotices(schedule, today)) out.append(el('p', 'notice', n.text));
+    if (beyondConfirmed(schedule, today)) {
+      out.append(el('p', 'notice', 'These dates follow the 2026 pattern. Check gov.gg/mybinnight until the new calendar is confirmed.'));
+    }
+
+    const colour = weekColour(schedule, today);
+    const ws = weekStart(today);
+    const weekLine = el('p', 'label', `This week is a ${colour} week (${fmt(ws, { day: 'numeric', month: 'short' })} to ${fmt(ws + 6 * 86400000, { day: 'numeric', month: 'short' })})`);
+
+    const parish = prefs && parishById(schedule, prefs.parish);
+    if (!parish || prefs.night == null) {
+      out.append(weekLine);
+      const week = el('div', 'week');
+      for (const g of Object.values(schedule.groups) as { name: string; blue: string[]; clear: string[] }[]) {
+        const row = el('div');
+        row.append(el('b', '', g.name));
+        row.append(...chips(g[colour]).children);
+        week.append(row);
+      }
+      out.append(week);
+      form.hidden = false;
+      return;
+    }
+
+    form.hidden = true;
+    for (const e of upcoming(schedule, parish.id, prefs.night, today, 2)) {
+      const block = el('div', 'event');
+      block.append(el('p', 'label', e.isToday ? 'Put out tonight' : 'Next to go out'));
+      block.append(el('p', 'when', whenLabel(e.day, today)));
+      block.append(chips(e.bags));
+      if (activeNotices(schedule, e.day).length && e.day !== today) block.append(el('p', 'moved', 'This night may move over the holidays. Check gov.gg/mybinnight.'));
+      out.append(block);
+    }
+    if (parish.recyclingNightNote) out.append(el('p', 'small muted', parish.recyclingNightNote + ' Check gov.gg/mybinnight if that is not how it works for you.'));
+    const foot = el('p', 'small muted');
+    foot.style.margin = '12px 0 0';
+    foot.append(`${parish.name}, ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][prefs.night]} nights. `);
+    const change = el('button', 'linkbtn', 'Change');
+    change.addEventListener('click', () => { save(null); render(); });
+    foot.append(change);
+    out.append(foot);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    save({ parish: data.get('parish'), night: Number(data.get('night')) });
+    render();
+  });
+
+  render();
+</script>

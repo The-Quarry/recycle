@@ -1,0 +1,46 @@
+{
+  "source": {
+    "name": "Guernsey Waste 2026 Kerbside Collection Calendar (PDF)",
+    "url": "https://www.gov.gg/CHttpHandler.ashx?id=185000&p=0"
+  },
+  "anchorBlueWeekStart": "2026-01-04",
+  "confirmedThrough": "2026-12-31",
+  "groups": {
+    "town": {
+      "name": "St Peter Port and St Sampson",
+      "blue": ["blue", "food", "black"],
+      "clear": ["clear", "food", "glass"]
+    },
+    "country": {
+      "name": "All other parishes",
+      "blue": ["blue", "food", "glass"],
+      "clear": ["clear", "food", "black"]
+    }
+  },
+  "parishes": [
+    { "id": "st-peter-port", "name": "St Peter Port", "group": "town" },
+    {
+      "id": "st-sampson",
+      "name": "St Sampson",
+      "group": "town",
+      "recyclingNight": 0,
+      "recyclingNightNote": "Guernsey Waste's kerbside guide says St Sampson's blue or clear bag goes out on Sunday night, with the rest on your usual night."
+    },
+    { "id": "vale", "name": "Vale", "group": "country" },
+    { "id": "castel", "name": "Castel", "group": "country" },
+    { "id": "st-saviour", "name": "St Saviour", "group": "country" },
+    { "id": "st-pierre-du-bois", "name": "St Pierre du Bois", "group": "country" },
+    { "id": "torteval", "name": "Torteval", "group": "country" },
+    { "id": "forest", "name": "Forest", "group": "country" },
+    { "id": "st-martin", "name": "St Martin", "group": "country" },
+    { "id": "st-andrew", "name": "St Andrew", "group": "country" }
+  ],
+  "overrides": [],
+  "notices": [
+    {
+      "from": "2026-12-20",
+      "to": "2027-01-03",
+      "text": "Collection nights can move over Christmas and New Year. Check gov.gg/mybinnight for your address before you put bags out."
+    }
+  ]
+}

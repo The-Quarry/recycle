@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  heading?: string;
+  ownH1?: boolean;
+}
+const { title, description, heading = 'Which bag?', ownH1 = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="The Quarry" />
+    <meta name="theme-color" content="#f8fd98" />
+    <link rel="icon" href="/thequarry-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" />
+    <script is:inline>
+      // Inside an iframe (the Ghost story embed) or with ?embed, drop the masthead and footer.
+      try {
+        if (window.self !== window.top || new URLSearchParams(location.search).has('embed')) {
+          document.documentElement.classList.add('embed');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('embed');
+      }
+    </script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="logo" href="https://www.thequarry.media/" aria-label="The Quarry"><img src="/thequarry-logo.png" alt="" width="44" height="44" /></a>
+      <div>
+        <p class="kicker"><a href="/">Guernsey recycling checker</a></p>
+        <p class="title">{heading}</p>
+      </div>
+    </header>
+    <main>
+      {!ownH1 && <h1 class="sr-only">{heading === 'Which bag?' ? 'Which bag? Guernsey recycling checker' : heading}</h1>}
+      <slot />
+    </main>
+    <footer class="foot">
+      <p>
+        <strong>An independent tool from <a href="https://www.thequarry.media/">The Quarry</a></strong>, using guidance published by Guernsey Waste.
+        It is not a States of Guernsey service. If you are unsure, Guernsey Waste is happy to help:{' '}
+        <a href="tel:+441481221234">01481 221234</a> or <a href="mailto:recycle@gov.gg">recycle@gov.gg</a>.
+      </p>
+      <p><a href="/a-z/">All items, A to Z</a> · <a href="/bags/">Bag guide</a> · <a href="https://www.gov.gg/mybinnight">Find your bin night (gov.gg)</a></p>
+    </footer>
+  </body>
+</html>

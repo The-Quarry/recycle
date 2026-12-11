@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+import Tonight from '../components/Tonight.astro';
+import context from '../data/context.json';
+import { VERDICTS } from '../lib/verdicts.js';
+
+const items = (await getCollection('items')).map((i) => i.data);
+const top = items.filter((i) => i.top);
+---
+<Base title="Which bag? Guernsey recycling checker | The Quarry"
+  description="Check which bag an item goes in, and what to put out on your bin night, under Guernsey's kerbside recycling scheme.">
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can this go in?</h2>
+    <Search />
+  </section>
+
+  <section aria-label="Your bin night">
+    <Tonight />
+  </section>
+
+  <section aria-labelledby="top-h">
+    <h2 id="top-h">The items people get wrong most</h2>
+    <ul class="tiles">
+      {top.map((i) => (
+        <li><a href={`/${i.id}/`}><span>{i.name}</span><span class={`v v-${i.parts ? 'split' : i.verdict}`}>{VERDICTS[i.parts ? 'split' : i.verdict].chip}</span></a></li>
+      ))}
+    </ul>
+    <p class="small"><a href="/a-z/">See all {items.length} items, A to Z</a> · <a href="/bags/">What goes in each bag</a></p>
+  </section>
+
+  <section class="card wash context" aria-labelledby="ctx-h">
+    <h2 id="ctx-h">{context.headline}</h2>
+    <p style="margin:0">{context.intro}</p>
+    <div class="figs">
+      {context.figures.map((f) => <div class="fig"><strong>{f.value}</strong><span>{f.label}</span></div>)}
+    </div>
+    <p class="small" style="margin:0 0 6px">{context.footnote}</p>
+    <p class="small muted" style="margin:0">
+      Source: <a href={context.source.url}>{context.source.name}</a>
+      {context.storyUrl && <> · <a href={context.storyUrl}>Read The Quarry's story</a></>}
+    </p>
+  </section>
+</Base>

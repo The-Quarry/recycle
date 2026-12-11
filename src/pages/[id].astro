@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+import { VERDICTS } from '../lib/verdicts.js';
+
+export async function getStaticPaths() {
+  const items = await getCollection('items');
+  const byId = new Map(items.map((i) => [i.data.id, i.data]));
+  return items.map(({ data }) => ({
+    params: { id: data.id },
+    props: { item: data, related: (data.related ?? []).map((r) => byId.get(r)).filter(Boolean) },
+  }));
+}
+
+const { item, related } = Astro.props;
+const v = VERDICTS[item.verdict];
+const kerbside = v.where === 'kerbside';
+const description = `${item.name}: ${item.parts ? 'split it up' : v.label}. ${item.reason}`;
+---
+<Base title={`${item.name}: which bag? | Guernsey recycling checker`} description={description} ownH1>
+  <a class="back" href="/">← Check another item</a>
+  <h1 style="font-size:26px;margin:4px 0 0">{item.name}</h1>
+
+  {item.parts ? (
+    <div class="banner" style="background:var(--yellow)">
+      <p class="goes">It depends on the part</p>
+      <p class="where">Split it up</p>
+    </div>
+  ) : (
+    <div class={`banner v-${item.verdict}`}>
+      <p class="goes">{kerbside ? 'Goes in your' : 'Not for kerbside bags'}</p>
+      <p class="where">{v.label}</p>
+    </div>
+  )}
+
+  <p style="font-size:16px">{item.reason}</p>
+
+  {item.parts && (
+    <>
+      <h3 style="margin:0 0 8px">Where each part goes</h3>
+      <ul class="parts">
+        {item.parts.map((p) => <li><span>{p.part}</span><span class={`v v-${p.verdict}`}>{VERDICTS[p.verdict].label}</span></li>)}
+      </ul>
+    </>
+  )}
+
+  {item.label && <p class="warn"><strong>Don't trust the label.</strong> {item.label}</p>}
+
+  {item.tips && (
+    <ul class="tips">{item.tips.map((t) => <li>{t}</li>)}</ul>
+  )}
+
+  {item.verdict === 'hwrc' && (
+    <p class="card wash small">The Household Waste &amp; Recycling Centre at Longue Hougue is open 8am to 4pm Monday to Saturday (closed all day Thursday) and 8am to noon on Sunday. It is closed on bank holidays. <a href="https://gov.gg/HWRC">Check times and charges on gov.gg</a>.</p>
+  )}
+
+  {related.length > 0 && (
+    <>
+      <h3 style="margin:0 0 8px">Often confused with</h3>
+      <ul class="related">{related.map((r) => <li><a href={`/${r.id}/`}>{r.name}</a></li>)}</ul>
+    </>
+  )}
+
+  <p class="small muted">Source: <a href={item.source.url}>{item.source.name}</a>. Still unsure? Call Guernsey Waste on <a href="tel:+441481221234">01481 221234</a> or email <a href="mailto:recycle@gov.gg">recycle@gov.gg</a>.</p>
+
+  <section style="margin-top:24px">
+    <Search />
+  </section>
+</Base>

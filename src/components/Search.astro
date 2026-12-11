@@ -1,0 +1,73 @@
+---
+interface Props { autofocus?: boolean }
+const { autofocus = false } = Astro.props;
+---
+<form class="search" action="/a-z/" role="search" data-search>
+  <label for="q" class="sr-only">What are you throwing away?</label>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="go" autofocus={autofocus}
+    placeholder="What are you throwing away?" aria-controls="results" aria-autocomplete="list" />
+  <ul class="results" id="results" hidden></ul>
+</form>
+
+<script>
+  import Fuse from 'fuse.js';
+  import { VERDICTS } from '../lib/verdicts.js';
+
+  type Entry = { id: string; name: string; synonyms: string[]; verdict: keyof typeof VERDICTS };
+
+  const form = document.querySelector<HTMLFormElement>('[data-search]')!;
+  const input = form.querySelector<HTMLInputElement>('input')!;
+  const list = form.querySelector<HTMLUListElement>('.results')!;
+  let fuse: Fuse<Entry> | null = null;
+
+  async function load() {
+    if (fuse) return fuse;
+    const res = await fetch('/search-index.json');
+    const entries: Entry[] = await res.json();
+    fuse = new Fuse(entries, {
+      keys: [{ name: 'name', weight: 2 }, { name: 'synonyms', weight: 1 }],
+      threshold: 0.35,
+      ignoreLocation: true,
+    });
+    return fuse;
+  }
+
+  function chip(v: keyof typeof VERDICTS) {
+    const s = document.createElement('span');
+    s.className = `v v-${v}`;
+    s.textContent = VERDICTS[v].chip;
+    return s;
+  }
+
+  async function render() {
+    const q = input.value.trim();
+    if (q.length < 2) { list.hidden = true; list.replaceChildren(); return; }
+    const hits = (await load()).search(q, { limit: 8 });
+    list.replaceChildren();
+    if (!hits.length) {
+      const li = document.createElement('li');
+      li.className = 'none';
+      li.innerHTML = 'Nothing found. Try another word, browse the <a href="/a-z/">A to Z</a>, or ask Guernsey Waste on 01481 221234.';
+      list.append(li);
+    }
+    for (const { item } of hits) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `/${item.id}/`;
+      const name = document.createElement('span');
+      name.textContent = item.name;
+      a.append(name, chip(item.verdict));
+      li.append(a);
+      list.append(li);
+    }
+    list.hidden = false;
+  }
+
+  input.addEventListener('focus', load, { once: true });
+  input.addEventListener('input', render);
+  form.addEventListener('submit', (e) => {
+    const first = list.querySelector<HTMLAnchorElement>('a');
+    if (first) { e.preventDefault(); location.href = first.href; }
+  });
+</script>

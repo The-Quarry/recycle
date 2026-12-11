@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+import { VERDICTS } from '../lib/verdicts.js';
+
+const items = (await getCollection('items')).map((i) => i.data).sort((a, b) => a.name.localeCompare(b.name));
+---
+<Base title="All items, A to Z | Guernsey recycling checker" description="Every item in the Guernsey recycling checker, with the bag it goes in." heading="All items, A to Z">
+  <a class="back" href="/">← Back</a>
+  <section><Search /></section>
+  <ul class="az">
+    {items.map((i) => {
+      const k = i.parts ? 'split' : i.verdict;
+      return <li><a href={`/${i.id}/`}>{i.name}</a><span class={`v v-${k}`}>{VERDICTS[k].chip}</span></li>;
+    })}
+  </ul>
+</Base>
