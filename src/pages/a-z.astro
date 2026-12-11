@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import { VERDICTS } from '../lib/verdicts.js';
+import { display } from '../lib/verdicts.js';
 import { icon } from '../lib/icons.js';
 
 const items = (await getCollection('items')).map((i) => i.data).sort((a, b) => a.name.localeCompare(b.name));
@@ -12,8 +12,8 @@ const items = (await getCollection('items')).map((i) => i.data).sort((a, b) => a
   <section><Search /></section>
   <ul class="az">
     {items.map((i) => {
-      const k = i.parts ? (i.depends ? 'depends' : 'split') : i.verdict;
-      return <li><a class="tn" href={`/${i.id}/`}><Fragment set:html={icon(i.icon, 18)} />{i.name}</a><span class={`v v-${k}`}>{VERDICTS[k].chip}</span></li>;
+      const d = display(i);
+      return <li><a class="tn" href={`/${i.id}/`}><Fragment set:html={icon(i.icon, 18)} />{i.name}</a><span class={`v v-${d.kind}`}>{d.chip}</span></li>;
     })}
   </ul>
 </Base>

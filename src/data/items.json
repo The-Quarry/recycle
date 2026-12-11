@@ -1448,7 +1448,7 @@
       "button battery",
       "car battery"
     ],
-    "verdict": "hwrc",
+    "verdict": "elsewhere",
     "reason": "Batteries can cause fires if they are damaged, so they must never go in any kerbside bag. Household batteries can go in the collection tubes at Waitrose (both stores), the Co-op Grand Marché in St Martin, Aladdin's Cave and every school, or to Longue Hougue.",
     "top": true,
     "source": {
@@ -1458,7 +1458,11 @@
     "tips": [
       "Car batteries go to Longue Hougue.",
       "Batteries built into things (watches, calculators, laptops, cameras, toys) can go to Longue Hougue with the item, free of charge."
-    ]
+    ],
+    "where": {
+      "label": "Battery collection point",
+      "chip": "Battery drop-off"
+    }
   },
   {
     "id": "vapes",
@@ -1534,7 +1538,7 @@
       "smartphone",
       "tablet"
     ],
-    "verdict": "hwrc",
+    "verdict": "elsewhere",
     "reason": "Phones contain lithium batteries, which can catch fire. Longue Hougue recycles them, and the JT and Sure shops on the High Street take unwanted handsets.",
     "source": {
       "name": "gov.gg: Check Before You Chuck",
@@ -1547,7 +1551,11 @@
     "tips": [
       "Wipe your data first: use the phone's reset option.",
       "Some online recycling companies will pay for old phones."
-    ]
+    ],
+    "where": {
+      "label": "Longue Hougue or a phone shop",
+      "chip": "Drop-off"
+    }
   },
   {
     "id": "cables",
@@ -1685,13 +1693,17 @@
       "bedding",
       "curtains"
     ],
-    "verdict": "hwrc",
+    "verdict": "elsewhere",
     "reason": "Clothes, bedding, curtains and shoes in pairs that can still be worn or used go to charity shops. Anything past reuse goes to Longue Hougue: mark the bag \"rags\".",
     "source": {
       "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
       "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     },
-    "reusable": true
+    "reusable": true,
+    "where": {
+      "label": "Charity shop or Longue Hougue",
+      "chip": "Charity shop"
+    }
   },
   {
     "id": "shoes",
@@ -1701,13 +1713,17 @@
       "trainers",
       "boots"
     ],
-    "verdict": "hwrc",
+    "verdict": "elsewhere",
     "reason": "Shoes in pairs that can still be worn go to charity shops. Worn-out shoes go to Longue Hougue with textiles, marked \"rags\".",
     "source": {
       "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
       "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     },
-    "reusable": true
+    "reusable": true,
+    "where": {
+      "label": "Charity shop or Longue Hougue",
+      "chip": "Charity shop"
+    }
   },
   {
     "id": "toys",

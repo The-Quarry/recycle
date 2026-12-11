@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import Tonight from '../components/Tonight.astro';
 import context from '../data/context.json';
-import { VERDICTS } from '../lib/verdicts.js';
+import { display } from '../lib/verdicts.js';
 import { icon } from '../lib/icons.js';
 import { makeArt } from '../lib/makeart.js';
 
@@ -29,7 +29,7 @@ const max = Math.max(...chart.bars.map((b) => b.value));
     <h2 id="top-h">The items people get wrong most</h2>
     <ul class="tiles">
       {top.map((i) => (
-        <li><a href={`/${i.id}/`}><span class="tn"><Fragment set:html={icon(i.icon, 26)} />{i.name}</span><span class={`v v-${i.parts ? (i.depends ? 'depends' : 'split') : i.verdict}`}>{VERDICTS[i.parts ? (i.depends ? 'depends' : 'split') : i.verdict].chip}</span></a></li>
+        <li><a href={`/${i.id}/`}><span class="tn"><Fragment set:html={icon(i.icon, 26)} />{i.name}</span><span class={`v v-${display(i).kind}`}>{display(i).chip}</span></a></li>
       ))}
     </ul>
     <p class="small"><a href="/a-z/">See all {items.length} items, A to Z</a> · <a href="/bags/">What goes in each bag</a></p>
