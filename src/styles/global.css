@@ -36,11 +36,11 @@ h2 { font-size: 20px; margin: 0 0 10px; }
 html.embed .masthead, html.embed .sitenav, html.embed .foot, html.embed .funded { display: none; }
 .funded { background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 500; margin: 24px 0 8px; }
 .funded a { font-weight: 600; }
-html.embed main { padding-top: 10px; }
+html.embed main { padding: 10px 2px 8px; }
 
 /* Search */
 .search { position: relative; }
-.search input { width: 100%; height: 52px; padding: 0 44px 0 44px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); outline: none; font-size: 16px; }
+.search input { width: 100%; height: 52px; padding: 0 14px 0 42px; text-overflow: ellipsis; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); outline: none; font-size: 16px; }
 .search input:focus { box-shadow: 0 0 0 3px var(--yellow), 0 0 0 4.5px var(--ink); }
 .search svg { position: absolute; left: 16px; top: 17px; }
 .results { list-style: none; margin: 8px 0 0; padding: 0; border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; }

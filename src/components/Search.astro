@@ -79,6 +79,19 @@ const { autofocus = false } = Astro.props;
     list.hidden = false;
   }
 
+  // On very narrow screens (a phone story embed) the full prompt doesn't fit.
+  const LONG = 'What are you throwing away?', SHORT = 'Search for an item';
+  const ctx = document.createElement('canvas').getContext('2d');
+  const fitPlaceholder = () => {
+    const cs = getComputedStyle(input);
+    const room = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (ctx) ctx.font = `${cs.fontSize} ${cs.fontFamily}`;
+    input.placeholder = ctx && ctx.measureText(LONG).width > room - 4 ? SHORT : LONG;
+  };
+  document.fonts?.ready.then(fitPlaceholder);
+  fitPlaceholder();
+  window.addEventListener('resize', fitPlaceholder);
+
   input.addEventListener('focus', load, { once: true });
   input.addEventListener('input', render);
   // Enter opens the top result. With no result it stays put, shows "Nothing found"
