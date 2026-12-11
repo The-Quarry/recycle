@@ -13,8 +13,9 @@ const { autofocus = false } = Astro.props;
 <script>
   import Fuse from 'fuse.js';
   import { VERDICTS } from '../lib/verdicts.js';
+  import { icon } from '../lib/icons.js';
 
-  type Entry = { id: string; name: string; synonyms: string[]; verdict: keyof typeof VERDICTS };
+  type Entry = { id: string; name: string; icon: string; synonyms: string[]; verdict: keyof typeof VERDICTS };
 
   const form = document.querySelector<HTMLFormElement>('[data-search]')!;
   const input = form.querySelector<HTMLInputElement>('input')!;
@@ -56,7 +57,9 @@ const { autofocus = false } = Astro.props;
       const a = document.createElement('a');
       a.href = `/${item.id}/`;
       const name = document.createElement('span');
-      name.textContent = item.name;
+      name.className = 'tn';
+      name.innerHTML = icon(item.icon, 20);
+      name.append(item.name);
       a.append(name, chip(item.verdict));
       li.append(a);
       list.append(li);

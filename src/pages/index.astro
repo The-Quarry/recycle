@@ -5,9 +5,12 @@ import Search from '../components/Search.astro';
 import Tonight from '../components/Tonight.astro';
 import context from '../data/context.json';
 import { VERDICTS } from '../lib/verdicts.js';
+import { icon } from '../lib/icons.js';
 
 const items = (await getCollection('items')).map((i) => i.data);
 const top = items.filter((i) => i.top);
+const chart = context.chart;
+const max = Math.max(...chart.bars.map((b) => b.value));
 ---
 <Base title="Which bag? Guernsey recycling checker | The Quarry"
   description="Check which bag an item goes in, and what to put out on your bin night, under Guernsey's kerbside recycling scheme.">
@@ -25,7 +28,7 @@ const top = items.filter((i) => i.top);
     <h2 id="top-h">The items people get wrong most</h2>
     <ul class="tiles">
       {top.map((i) => (
-        <li><a href={`/${i.id}/`}><span>{i.name}</span><span class={`v v-${i.parts ? 'split' : i.verdict}`}>{VERDICTS[i.parts ? 'split' : i.verdict].chip}</span></a></li>
+        <li><a href={`/${i.id}/`}><span class="tn"><Fragment set:html={icon(i.icon, 26)} />{i.name}</span><span class={`v v-${i.parts ? 'split' : i.verdict}`}>{VERDICTS[i.parts ? 'split' : i.verdict].chip}</span></a></li>
       ))}
     </ul>
     <p class="small"><a href="/a-z/">See all {items.length} items, A to Z</a> · <a href="/bags/">What goes in each bag</a></p>
@@ -34,6 +37,17 @@ const top = items.filter((i) => i.top);
   <section class="card wash context" aria-labelledby="ctx-h">
     <h2 id="ctx-h">{context.headline}</h2>
     <p style="margin:0">{context.intro}</p>
+    <figure class="bars" aria-label={`${chart.title}, ${chart.unit}: ${chart.bars.map((b) => `${b.label} ${b.display.toLowerCase()}`).join(', ')}`}>
+      <figcaption><strong>{chart.title}</strong>, {chart.unit}</figcaption>
+      {chart.bars.map((b, n) => (
+        <div class="barrow">
+          <span class="yr">{b.label}</span>
+          <span class="track"><span class={n === chart.bars.length - 1 ? 'fill now' : 'fill'} style={`width:${(b.value / max) * 100}%`}></span></span>
+          <span class="val">{b.display}</span>
+        </div>
+      ))}
+      <p class="small muted" style="margin:6px 0 0">{chart.note}</p>
+    </figure>
     <div class="figs">
       {context.figures.map((f) => <div class="fig"><strong>{f.value}</strong><span>{f.label}</span></div>)}
     </div>

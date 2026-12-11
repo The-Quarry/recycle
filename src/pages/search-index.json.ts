@@ -5,6 +5,7 @@ export async function GET() {
   const index = items.map(({ data }) => ({
     id: data.id,
     name: data.name,
+    icon: data.icon,
     synonyms: data.synonyms,
     verdict: data.parts ? 'split' : data.verdict,
   }));

@@ -35,9 +35,12 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
 <script>
   import schedule from '../data/schedule.json';
   import { VERDICTS } from '../lib/verdicts.js';
-  import { upcoming, weekColour, weekStart, activeNotices, beyondConfirmed, parishById, toDay } from '../lib/schedule.js';
+  import { bag } from '../lib/icons.js';
+  import { upcoming, weekColour, weekStart, activeNotices, beyondConfirmed, parishById, toDay, bagsFor } from '../lib/schedule.js';
 
   const KEY = 'recycle:v1';
+  const DAY = 86400000;
+  const NIGHTS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const root = document.querySelector<HTMLElement>('[data-tonight]')!;
   const out = root.querySelector<HTMLElement>('[data-out]')!;
   const form = root.querySelector<HTMLFormElement>('[data-setup]')!;
@@ -58,15 +61,53 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
     if (text) e.textContent = text;
     return e;
   }
-  function chips(bags: string[]) {
-    const wrap = el('div', 'bags');
-    for (const b of bags) wrap.append(el('span', `v v-${b}`, VERDICTS[b as keyof typeof VERDICTS].label));
-    return wrap;
+  const label = (b: string) => VERDICTS[b as keyof typeof VERDICTS].label;
+
+  // A row of drawn bags, each captioned, as they will stand on the doorstep.
+  function bagRow(bags: string[], size: number) {
+    const row = el('div', 'bagrow');
+    for (const b of bags) {
+      const fig = el('figure');
+      fig.innerHTML = bag(b, size);
+      fig.append(el('figcaption', '', label(b)));
+      row.append(fig);
+    }
+    return row;
   }
+
   function whenLabel(day: number, today: number) {
     if (day === today) return 'Tonight';
-    if (day === today + 86400000) return 'Tomorrow night';
+    if (day === today + DAY) return 'Tomorrow night';
     return fmt(day, { weekday: 'long' }) + ' night, ' + fmt(day, { day: 'numeric', month: 'long' });
+  }
+
+  // Four weeks from this one, coloured blue or clear. With a saved night, each
+  // week shows that night's date and its bags in small drawings.
+  function strip(today: number, parishId?: string, night?: number) {
+    const wrap = el('div', 'strip');
+    let ws = weekStart(today);
+    // Once this week's night has passed, start from next week.
+    if (night != null && ws + night * DAY < today) ws += 7 * DAY;
+    for (let w = 0; w < 4; w++) {
+      const start = ws + w * 7 * DAY;
+      const colour = weekColour(schedule, start);
+      const cell = el('div', `wk wk-${colour}`);
+      if (parishId != null && night != null) {
+        const d = start + night * DAY;
+        cell.append(el('span', 'wd', fmt(d, { weekday: 'short' })));
+        cell.append(el('span', 'dt', fmt(d, { day: 'numeric', month: 'short' })));
+        const mini = el('div', 'mini');
+        mini.innerHTML = bagsFor(schedule, parishId, d).map((b) => bag(b, 16, label(b))).join('');
+        cell.append(mini);
+        if (activeNotices(schedule, d).length) cell.append(el('span', 'mv', 'may move'));
+      } else {
+        cell.append(el('span', 'wd', 'Week of'));
+        cell.append(el('span', 'dt', fmt(start, { day: 'numeric', month: 'short' })));
+        cell.append(el('span', 'col', colour === 'blue' ? 'Blue week' : 'Clear week'));
+      }
+      wrap.append(cell);
+    }
+    return wrap;
   }
 
   function render() {
@@ -81,36 +122,40 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
 
     const colour = weekColour(schedule, today);
     const ws = weekStart(today);
-    const weekLine = el('p', 'label', `This week is a ${colour} week (${fmt(ws, { day: 'numeric', month: 'short' })} to ${fmt(ws + 6 * 86400000, { day: 'numeric', month: 'short' })})`);
 
     const parish = prefs && parishById(schedule, prefs.parish);
     if (!parish || prefs.night == null) {
-      out.append(weekLine);
+      out.append(el('p', 'label', `This week is a ${colour} week (${fmt(ws, { day: 'numeric', month: 'short' })} to ${fmt(ws + 6 * DAY, { day: 'numeric', month: 'short' })})`));
       const week = el('div', 'week');
       for (const g of Object.values(schedule.groups) as { name: string; blue: string[]; clear: string[] }[]) {
-        const row = el('div');
+        const row = el('div', 'grp');
         row.append(el('b', '', g.name));
-        row.append(...chips(g[colour]).children);
+        row.append(bagRow(g[colour], 34));
         week.append(row);
       }
       out.append(week);
+      out.append(el('p', 'label stripl', 'Blue and clear weeks alternate'));
+      out.append(strip(today));
       form.hidden = false;
       return;
     }
 
     form.hidden = true;
-    for (const e of upcoming(schedule, parish.id, prefs.night, today, 2)) {
+    const [next] = upcoming(schedule, parish.id, prefs.night, today, 1);
+    if (next) {
       const block = el('div', 'event');
-      block.append(el('p', 'label', e.isToday ? 'Put out tonight' : 'Next to go out'));
-      block.append(el('p', 'when', whenLabel(e.day, today)));
-      block.append(chips(e.bags));
-      if (activeNotices(schedule, e.day).length && e.day !== today) block.append(el('p', 'moved', 'This night may move over the holidays. Check gov.gg/mybinnight.'));
+      block.append(el('p', 'label', next.isToday ? 'Put out tonight' : 'Next to go out'));
+      block.append(el('p', 'when', whenLabel(next.day, today)));
+      block.append(bagRow(next.bags, 52));
+      if (activeNotices(schedule, next.day).length && next.day !== today) block.append(el('p', 'moved', 'This night may move over the holidays. Check gov.gg/mybinnight.'));
       out.append(block);
     }
+    out.append(el('p', 'label stripl', `Your ${NIGHTS[prefs.night]} nights`));
+    out.append(strip(today, parish.id, prefs.night));
     if (parish.recyclingNightNote) out.append(el('p', 'small muted', parish.recyclingNightNote + ' Check gov.gg/mybinnight if that is not how it works for you.'));
     const foot = el('p', 'small muted');
     foot.style.margin = '12px 0 0';
-    foot.append(`${parish.name}, ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][prefs.night]} nights. `);
+    foot.append(`${parish.name}, ${NIGHTS[prefs.night]} nights. `);
     const change = el('button', 'linkbtn', 'Change');
     change.addEventListener('click', () => { save(null); render(); });
     foot.append(change);
