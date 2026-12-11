@@ -15,3 +15,16 @@ export const VERDICTS = {
 };
 
 export const BAG_ORDER = ['blue', 'clear', 'glass', 'food', 'black'];
+
+// What an item's answer box and chip say. Items with parts show "Split it up" or
+// "It depends"; an item can override the wording with `where` when its answer is
+// more specific than the verdict's general label (batteries: shops and schools too).
+export function display(item) {
+  const kind = item.parts ? (item.depends ? 'depends' : 'split') : item.verdict;
+  const base = VERDICTS[kind];
+  return {
+    kind,
+    label: item.where?.label ?? base.label,
+    chip: item.where?.chip ?? base.chip,
+  };
+}

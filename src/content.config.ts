@@ -25,6 +25,7 @@ const items = defineCollection({
     top: z.boolean().optional(),
     seasonal: z.enum(['christmas']).optional(),
     depends: z.boolean().optional(),
+    where: z.object({ label: z.string(), chip: z.string() }).optional(),
     reusable: z.boolean().optional(),
     reuse: z.array(z.string()).optional(),
     source: z.object({ name: z.string(), url: z.url() }),

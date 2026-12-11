@@ -16,7 +16,7 @@ const { autofocus = false } = Astro.props;
   import { icon } from '../lib/icons.js';
   import { cleanMiss } from '../lib/miss.js';
 
-  type Entry = { id: string; name: string; icon: string; synonyms: string[]; verdict: keyof typeof VERDICTS };
+  type Entry = { id: string; name: string; icon: string; synonyms: string[]; verdict: keyof typeof VERDICTS; chip: string };
 
   const form = document.querySelector<HTMLFormElement>('[data-search]')!;
   const input = form.querySelector<HTMLInputElement>('input')!;
@@ -30,10 +30,10 @@ const { autofocus = false } = Astro.props;
     return finder;
   }
 
-  function chip(v: keyof typeof VERDICTS) {
+  function chip(item: Entry) {
     const s = document.createElement('span');
-    s.className = `v v-${v}`;
-    s.textContent = VERDICTS[v].chip;
+    s.className = `v v-${item.verdict}`;
+    s.textContent = item.chip;
     return s;
   }
 
@@ -72,7 +72,7 @@ const { autofocus = false } = Astro.props;
       name.className = 'tn';
       name.innerHTML = icon(item.icon, 20);
       name.append(item.name);
-      a.append(name, chip(item.verdict));
+      a.append(name, chip(item));
       li.append(a);
       list.append(li);
     }

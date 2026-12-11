@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { display } from '../lib/verdicts.js';
 
 export async function GET() {
   const items = await getCollection('items');
@@ -7,7 +8,8 @@ export async function GET() {
     name: data.name,
     icon: data.icon,
     synonyms: data.synonyms,
-    verdict: data.parts ? (data.depends ? 'depends' : 'split') : data.verdict,
+    verdict: display(data).kind,
+    chip: display(data).chip,
   }));
   return new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } });
 }

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
-import { VERDICTS } from '../lib/verdicts.js';
+import { VERDICTS, display } from '../lib/verdicts.js';
 import { bag, icon } from '../lib/icons.js';
 import { makeArt } from '../lib/makeart.js';
 
@@ -22,8 +22,9 @@ export async function getStaticPaths() {
 
 const { item, related, guides } = Astro.props;
 const v = VERDICTS[item.verdict];
+const shown = display(item);
 const kerbside = v.where === 'kerbside';
-const description = `${item.name}: ${item.parts ? (item.depends ? 'it depends' : 'split it up') : v.label}. ${item.reason}`;
+const description = `${item.name}: ${shown.label}. ${item.reason}`;
 ---
 <Base title={`${item.name}: which bag? | Guernsey recycling checker`} description={description} ownH1>
   <a class="back" href="/">← Check another item</a>
@@ -36,7 +37,7 @@ const description = `${item.name}: ${item.parts ? (item.depends ? 'it depends' :
     </div>
   ) : (
     <div class={`banner v-${item.verdict}`}>
-      <div><p class="goes">{kerbside ? 'Goes in your' : 'Not for kerbside bags'}</p><p class="where">{v.label}</p></div>
+      <div><p class="goes">{kerbside ? 'Goes in your' : 'Not for kerbside bags'}</p><p class="where">{shown.label}</p></div>
       <span class="artwrap"><Fragment set:html={bag(item.verdict, 64)} /></span>
     </div>
   )}
@@ -101,7 +102,7 @@ const description = `${item.name}: ${item.parts ? (item.depends ? 'it depends' :
     </section>
   )}
 
-  {item.verdict === 'hwrc' && (
+  {(item.verdict === 'hwrc' || item.reason.includes('Longue Hougue')) && (
     <p class="card wash small">The Household Waste &amp; Recycling Centre at Longue Hougue is open 8am to 4pm Monday to Saturday (closed all day Thursday) and 8am to noon on Sunday. It is closed on bank holidays. <a href="https://gov.gg/HWRC">Check times and charges on gov.gg</a>.</p>
   )}
 
