@@ -57,6 +57,37 @@ const description = `${item.name}: ${item.parts ? 'split it up' : v.label}. ${it
     <ul class="tips">{item.tips.map((t) => <li>{t}</li>)}</ul>
   )}
 
+  {item.reusable && (
+    <section class="card reuse">
+      <h2>Still usable? Pass it on first</h2>
+      <p>Things in good condition can go to the Reuse Centre at Longue Hougue, a charity shop, or be advertised on <a href="https://www.bisi.gg/">bisi.gg</a> or <a href="https://www.tig.gg/">tig.gg</a>.</p>
+      <p class="small muted" style="margin:0">Source: <a href="https://gov.gg/HWRC">gov.gg: Household Waste &amp; Recycling Centre</a>.</p>
+    </section>
+  )}
+
+  {item.reuse && (
+    <section>
+      <h2>Use it again</h2>
+      <ul class="tips">{item.reuse.map((r) => <li>{r}</li>)}</ul>
+    </section>
+  )}
+
+  {item.makes && (
+    <section>
+      <h2>Make something with it</h2>
+      <div class="makes">
+        {item.makes.map((m) => (
+          <article class="make">
+            <h3>{m.title}</h3>
+            <p>{m.how}</p>
+            {m.adult && <p class="adult">Needs a grown-up</p>}
+          </article>
+        ))}
+      </div>
+      <p class="small"><a href="/make/">More things to make from your recycling</a>. Rinse things first, and when you've finished, anything left over goes in the right bag.</p>
+    </section>
+  )}
+
   {item.verdict === 'hwrc' && (
     <p class="card wash small">The Household Waste &amp; Recycling Centre at Longue Hougue is open 8am to 4pm Monday to Saturday (closed all day Thursday) and 8am to noon on Sunday. It is closed on bank holidays. <a href="https://gov.gg/HWRC">Check times and charges on gov.gg</a>.</p>
   )}

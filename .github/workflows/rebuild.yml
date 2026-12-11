@@ -1,0 +1,17 @@
+# Rebuild the site every Monday so the calendar feeds always run a full year ahead.
+# Needs a Cloudflare Pages deploy hook URL saved as the repository secret CF_DEPLOY_HOOK.
+name: Weekly rebuild
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "CF_DEPLOY_HOOK not set, skipping"; exit 0; fi
+          curl -fsS -X POST "$HOOK"

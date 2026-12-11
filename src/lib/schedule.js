@@ -45,35 +45,40 @@ function applyOverride(schedule, day) {
   return o ? toDay(o.to) : day;
 }
 
-// Upcoming set-out nights from `today` (inclusive), soonest first.
+// Set-out nights between two days (inclusive), soonest first.
 // St Sampson's recycling bag goes out on its own night, so a parish with
 // `recyclingNight` produces two kinds of event.
-export function upcoming(schedule, parishId, night, today, count = 2) {
+export function events(schedule, parishId, night, from, to) {
   const parish = parishById(schedule, parishId);
   if (!parish || night == null) return [];
-  const start = toDay(today);
-  const events = [];
-  for (let i = 0; i < 21 && events.length < count * 2; i++) {
-    const d = start + i * DAY;
+  const list = [];
+  for (let d = toDay(from); d <= toDay(to); d += DAY) {
     const wd = weekday(d);
     const full = bagsFor(schedule, parishId, d);
     const recycling = full.filter((b) => b === 'blue' || b === 'clear');
     const rest = full.filter((b) => b !== 'blue' && b !== 'clear');
     if (parish.recyclingNight != null) {
-      if (wd === parish.recyclingNight) events.push({ day: applyOverride(schedule, d), bags: recycling });
-      if (wd === Number(night)) events.push({ day: applyOverride(schedule, d), bags: rest });
+      if (wd === parish.recyclingNight) list.push({ day: applyOverride(schedule, d), bags: recycling });
+      if (wd === Number(night)) list.push({ day: applyOverride(schedule, d), bags: rest });
     } else if (wd === Number(night)) {
-      events.push({ day: applyOverride(schedule, d), bags: full });
+      list.push({ day: applyOverride(schedule, d), bags: full });
     }
   }
-  // Merge events that land on the same night.
   const merged = [];
-  for (const e of events.sort((a, b) => a.day - b.day)) {
+  for (const e of list.sort((a, b) => a.day - b.day)) {
     const last = merged[merged.length - 1];
     if (last && last.day === e.day) last.bags = [...new Set([...last.bags, ...e.bags])];
     else merged.push({ ...e });
   }
-  return merged.slice(0, count).map((e) => ({ ...e, date: iso(e.day), isToday: e.day === start }));
+  return merged.map((e) => ({ ...e, date: iso(e.day) }));
+}
+
+// The next few set-out nights from `today` (inclusive).
+export function upcoming(schedule, parishId, night, today, count = 2) {
+  const start = toDay(today);
+  return events(schedule, parishId, night, start, start + 21 * DAY)
+    .slice(0, count)
+    .map((e) => ({ ...e, isToday: e.day === start }));
 }
 
 export function activeNotices(schedule, day) {

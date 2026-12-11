@@ -34,6 +34,13 @@ const max = Math.max(...chart.bars.map((b) => b.value));
     <p class="small"><a href="/a-z/">See all {items.length} items, A to Z</a> · <a href="/bags/">What goes in each bag</a></p>
   </section>
 
+  <section>
+    <a class="card makehero" href="/make/" style="background:var(--yellow)">
+      <div><strong>Make something first</strong><span>Rockets, reindeer, papier-mâché planets and other things children can make from your recycling.</span></div>
+      <Fragment set:html={icon('gift', 40)} />
+    </a>
+  </section>
+
   <section class="card wash context" aria-labelledby="ctx-h">
     <h2 id="ctx-h">{context.headline}</h2>
     <p style="margin:0">{context.intro}</p>

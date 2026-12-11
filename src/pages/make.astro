@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { icon } from '../lib/icons.js';
+
+const TAGS = [
+  { id: 'christmas', name: 'Christmas decorations' },
+  { id: 'space', name: 'Space and rockets' },
+  { id: 'papier-mache', name: 'Papier-mâché' },
+  { id: 'garden', name: 'For the garden' },
+  { id: 'games', name: 'Toys and games' },
+];
+const items = (await getCollection('items')).map((i) => i.data).filter((i) => i.makes);
+const makes = items.flatMap((i) => i.makes!.map((m) => ({ ...m, item: i })));
+---
+<Base title="Things to make from your recycling | Guernsey recycling checker"
+  description="Rockets, Christmas decorations, papier-mâché planets and more for children to make from things that would otherwise go in the recycling."
+  heading="Things to make">
+  <a class="back" href="/">← Check an item</a>
+  <p>Before it goes in the bag, some of your recycling could become a rocket, a reindeer or a papier-mâché planet. Rinse things first. Anything marked "Needs a grown-up" involves cutting, sharp edges or glass. When you've finished, anything left over goes in the right bag.</p>
+  <ul class="tagnav">{TAGS.map((t) => <li><a href={`#${t.id}`}>{t.name}</a></li>)}</ul>
+
+  {TAGS.map((t) => (
+    <section id={t.id}>
+      <h2>{t.name}</h2>
+      <div class="makes">
+        {makes.filter((m) => m.tags.includes(t.id as never)).map((m) => (
+          <article class="make">
+            <a class="from" href={`/${m.item.id}/`}><Fragment set:html={icon(m.item.icon, 18)} />From: {m.item.name.toLowerCase()}</a>
+            <h3>{m.title}</h3>
+            <p>{m.how}</p>
+            {m.adult && <p class="adult">Needs a grown-up</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

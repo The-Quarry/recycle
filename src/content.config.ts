@@ -23,6 +23,14 @@ const items = defineCollection({
     related: z.array(z.string()).optional(),
     top: z.boolean().optional(),
     seasonal: z.enum(['christmas']).optional(),
+    reusable: z.boolean().optional(),
+    reuse: z.array(z.string()).optional(),
+    makes: z.array(z.object({
+      title: z.string(),
+      how: z.string().min(20),
+      tags: z.array(z.enum(['christmas', 'space', 'papier-mache', 'garden', 'games'])).min(1),
+      adult: z.boolean().optional(),
+    })).optional(),
     source: z.object({ name: z.string(), url: z.url() }),
   }),
 });

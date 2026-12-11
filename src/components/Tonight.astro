@@ -36,6 +36,7 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
   import schedule from '../data/schedule.json';
   import { VERDICTS } from '../lib/verdicts.js';
   import { bag } from '../lib/icons.js';
+  import { feedPath } from '../lib/ics.js';
   import { upcoming, weekColour, weekStart, activeNotices, beyondConfirmed, parishById, toDay, bagsFor } from '../lib/schedule.js';
 
   const KEY = 'recycle:v1';
@@ -153,6 +154,32 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
     out.append(el('p', 'label stripl', `Your ${NIGHTS[prefs.night]} nights`));
     out.append(strip(today, parish.id, prefs.night));
     if (parish.recyclingNightNote) out.append(el('p', 'small muted', parish.recyclingNightNote + ' Check gov.gg/mybinnight if that is not how it works for you.'));
+
+    // Calendar subscription: a 6pm reminder on each set-out night, updated as the schedule changes.
+    const path = feedPath(parish.id, prefs.night);
+    const https = location.origin + path;
+    const webcal = https.replace(/^https?:/, 'webcal:');
+    const cal = el('div', 'calbox');
+    cal.append(el('p', 'label', 'Get a 6pm reminder on bin night'));
+    const links = el('div', 'callinks');
+    const a = (text: string, href: string, solid = false) => {
+      const l = el('a', solid ? 'btn solid' : 'btn', text) as HTMLAnchorElement;
+      l.href = href;
+      return l;
+    };
+    links.append(
+      a('iPhone, Mac or Outlook', webcal, true),
+      a('Google Calendar', 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(webcal)),
+    );
+    cal.append(links);
+    const note = el('p', 'small muted');
+    note.append('It updates itself when nights change, including over Christmas. Or ');
+    const dl = el('a', '', 'download the calendar file') as HTMLAnchorElement;
+    dl.href = https;
+    note.append(dl, '.');
+    cal.append(note);
+    out.append(cal);
+
     const foot = el('p', 'small muted');
     foot.style.margin = '12px 0 0';
     foot.append(`${parish.name}, ${NIGHTS[prefs.night]} nights. `);
