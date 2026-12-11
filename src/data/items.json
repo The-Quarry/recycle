@@ -23,31 +23,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Space rocket",
-        "how": "Cover a bottle in foil or paint, tape on card fins and a cone nose, and add bottle-top portholes.",
-        "tags": [
-          "space"
-        ]
-      },
-      {
-        "title": "Skittles",
-        "how": "Put a little sand or water in six bottles, screw the lids on tight, number them and roll a ball.",
-        "tags": [
-          "games"
-        ]
-      },
-      {
-        "title": "Bird feeder",
-        "how": "An adult cuts two small holes opposite each other and pushes a wooden spoon through as a perch. Fill with seed and hang it up.",
-        "tags": [
-          "garden"
-        ],
-        "adult": true
-      }
-    ]
+    }
   },
   {
     "id": "milk-bottles",
@@ -68,25 +44,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Watering can",
-        "how": "An adult makes small holes in the lid with a skewer. Fill the bottle and sprinkle.",
-        "tags": [
-          "garden"
-        ],
-        "adult": true
-      },
-      {
-        "title": "Sandpit scoop",
-        "how": "An adult cuts the bottom off at an angle, keeping the handle. Tape over the cut edge.",
-        "tags": [
-          "games"
-        ],
-        "adult": true
-      }
-    ]
+    }
   },
   {
     "id": "toiletry-bottles",
@@ -189,24 +147,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "String telephone",
-        "how": "An adult pokes a hole in the base of two pots. Thread string through, knot it, pull it tight and talk.",
-        "tags": [
-          "games"
-        ],
-        "adult": true
-      },
-      {
-        "title": "Christmas bells",
-        "how": "Wrap pots in foil or paint them, and hang them upside down with ribbon.",
-        "tags": [
-          "christmas"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "tubs",
@@ -230,15 +171,6 @@
     },
     "reuse": [
       "Lidded tubs make good freezer boxes and storage for small things."
-    ],
-    "makes": [
-      {
-        "title": "Boat",
-        "how": "Float an ice cream tub with a straw mast and a paper sail stuck on with modelling clay.",
-        "tags": [
-          "games"
-        ]
-      }
     ]
   },
   {
@@ -407,17 +339,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Pencil pot",
-        "how": "An adult checks the rim is smooth and covers it with tape. Wrap the tin in paper and decorate.",
-        "tags": [
-          "games"
-        ],
-        "adult": true
-      }
-    ]
+    }
   },
   {
     "id": "drinks-cans",
@@ -521,17 +443,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Foil sculptures",
-        "how": "Scrunch and twist foil into stars, aliens or tiny astronauts.",
-        "tags": [
-          "space",
-          "christmas"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "foil-trays",
@@ -572,23 +484,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Snowman decoration",
-        "how": "Paint three tops white, glue them in a row on card, and add a scarf and a face.",
-        "tags": [
-          "christmas"
-        ]
-      },
-      {
-        "title": "Game counters",
-        "how": "Use different coloured tops as counters for draughts or noughts and crosses.",
-        "tags": [
-          "games"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "milk-cartons",
@@ -675,31 +571,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Papier-mâché planets",
-        "how": "Blow up balloons, cover them in strips of newspaper dipped in flour-and-water paste, let them dry, pop the balloons and paint your solar system.",
-        "tags": [
-          "space",
-          "papier-mache"
-        ]
-      },
-      {
-        "title": "Papier-mâché bowl",
-        "how": "Cover a bowl in cling film, layer on pasted newspaper strips, leave to dry for a day, lift it off and paint it.",
-        "tags": [
-          "papier-mache"
-        ]
-      },
-      {
-        "title": "Pirate hat",
-        "how": "Fold a double sheet into a hat, then decorate it.",
-        "tags": [
-          "games"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "magazines",
@@ -715,23 +587,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Paper chains",
-        "how": "Cut colourful pages into strips, loop each one through the last and glue or tape the ends.",
-        "tags": [
-          "christmas"
-        ]
-      },
-      {
-        "title": "Paper beads",
-        "how": "Cut long thin triangles, roll each one tightly around a straw from the wide end, glue the tip and thread them.",
-        "tags": [
-          "games"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "envelopes",
@@ -824,32 +680,6 @@
     },
     "reuse": [
       "Keep sturdy boxes for posting parcels or moving house."
-    ],
-    "makes": [
-      {
-        "title": "Spaceship you can sit in",
-        "how": "Use a big box. An adult cuts a window, then add foil, a paper-plate steering wheel and bottle-top buttons.",
-        "tags": [
-          "space"
-        ],
-        "adult": true
-      },
-      {
-        "title": "Robot costume",
-        "how": "Cut holes for head and arms in a box that fits over the body, and add tubes, bottle tops and foil dials.",
-        "tags": [
-          "space",
-          "games"
-        ],
-        "adult": true
-      },
-      {
-        "title": "Cardboard stars",
-        "how": "Draw and cut out stars, paint them and hang them on the tree with thread.",
-        "tags": [
-          "christmas"
-        ]
-      }
     ]
   },
   {
@@ -882,23 +712,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Gift tags",
-        "how": "Cut shapes from the plain inside of the box, punch a hole and decorate.",
-        "tags": [
-          "christmas"
-        ]
-      },
-      {
-        "title": "Puppet theatre",
-        "how": "Cut a window in the front of a large box, add paper curtains and make card puppets on sticks.",
-        "tags": [
-          "games"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "card-tubes",
@@ -915,30 +729,7 @@
     "source": {
       "name": "Guernsey Waste kerbside recycling guide (PDF)",
       "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
-    },
-    "makes": [
-      {
-        "title": "Rocket",
-        "how": "Wrap a tube in foil or paint it, add a card cone for the nose and three card fins at the bottom.",
-        "tags": [
-          "space"
-        ]
-      },
-      {
-        "title": "Reindeer",
-        "how": "Paint a tube brown, glue on card antlers, googly eyes and a red pompom nose.",
-        "tags": [
-          "christmas"
-        ]
-      },
-      {
-        "title": "Binoculars",
-        "how": "Tape two tubes side by side, decorate them and add a string strap.",
-        "tags": [
-          "games"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "egg-boxes",
@@ -953,31 +744,7 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    },
-    "makes": [
-      {
-        "title": "Bauble bells",
-        "how": "Cut out single cups, paint them bright colours and thread ribbon through a small hole in the top.",
-        "tags": [
-          "christmas"
-        ],
-        "adult": true
-      },
-      {
-        "title": "Caterpillar",
-        "how": "Cut a strip of cups, paint it, and add pipe-cleaner antennae and eyes.",
-        "tags": [
-          "games"
-        ]
-      },
-      {
-        "title": "Seed starters",
-        "how": "Fill each cup with compost and sow a seed. Plant the cup straight into the ground when the seedling is big enough.",
-        "tags": [
-          "garden"
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "wrapping-paper",
@@ -1117,24 +884,6 @@
     },
     "reuse": [
       "Use them for storage, leftovers or homemade jam."
-    ],
-    "makes": [
-      {
-        "title": "Snow globe",
-        "how": "Glue a small figure inside the lid. Fill the jar with water, a few drops of glycerine and some white sequins, then screw the lid on tight.",
-        "tags": [
-          "christmas"
-        ],
-        "adult": true
-      },
-      {
-        "title": "Jar lantern",
-        "how": "Glue tissue paper around a jar and put a battery tea light inside. Never use a real candle.",
-        "tags": [
-          "christmas"
-        ],
-        "adult": true
-      }
     ]
   },
   {

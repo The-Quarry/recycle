@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { icon } from '../lib/icons.js';
+import { makeArt } from '../lib/makeart.js';
 
 const TAGS = [
   { id: 'christmas', name: 'Christmas decorations' },
@@ -10,29 +11,46 @@ const TAGS = [
   { id: 'garden', name: 'For the garden' },
   { id: 'games', name: 'Toys and games' },
 ];
-const items = (await getCollection('items')).map((i) => i.data).filter((i) => i.makes);
-const makes = items.flatMap((i) => i.makes!.map((m) => ({ ...m, item: i })));
+const items = new Map((await getCollection('items')).map((i) => [i.data.id, i.data]));
+const guides = (await getCollection('guides')).map((g) => g.data);
+const full = guides.filter((g) => g.steps);
 ---
 <Base title="Things to make from your recycling | Guernsey recycling checker"
-  description="Rockets, Christmas decorations, papier-mâché planets and more for children to make from things that would otherwise go in the recycling."
-  heading="Things to make">
+  description="Christmas decorations, rockets, papier-mâché planets and more for children to make from things that would otherwise go in the recycling."
+  heading="Things to make" image="/og/make.png">
   <a class="back" href="/">← Check an item</a>
-  <p>Before it goes in the bag, some of your recycling could become a rocket, a reindeer or a papier-mâché planet. Rinse things first. Anything marked "Needs a grown-up" involves cutting, sharp edges or glass. When you've finished, anything left over goes in the right bag.</p>
+  <p>Before it goes in the bag, some of your recycling could become a reindeer, a bauble or a papier-mâché planet. Rinse things first. Anything marked "Grown-up" involves cutting, sharp edges or glass. When you've finished, anything left over goes in the right bag.</p>
   <ul class="tagnav">{TAGS.map((t) => <li><a href={`#${t.id}`}>{t.name}</a></li>)}</ul>
 
-  {TAGS.map((t) => (
+  <section id="christmas">
+    <h2>Christmas decorations</h2>
+    <div class="makegrid">
+      {full.map((g) => <a href={`/make/${g.id}/`}><Fragment set:html={makeArt(g.art, 110)} />{g.title}</a>)}
+    </div>
+  </section>
+
+  {TAGS.filter((t) => t.id !== 'christmas').map((t) => (
     <section id={t.id}>
       <h2>{t.name}</h2>
       <div class="makes">
-        {makes.filter((m) => m.tags.includes(t.id as never)).map((m) => (
-          <article class="make">
-            <a class="from" href={`/${m.item.id}/`}><Fragment set:html={icon(m.item.icon, 18)} />From: {m.item.name.toLowerCase()}</a>
-            <h3>{m.title}</h3>
-            <p>{m.how}</p>
-            {m.adult && <p class="adult">Needs a grown-up</p>}
-          </article>
-        ))}
+        {guides.filter((g) => !g.steps && g.tags.includes(t.id as never)).map((g) => {
+          const it = items.get(g.items[0])!;
+          return (
+            <article class="make">
+              <a class="from" href={`/${it.id}/`}><Fragment set:html={icon(it.icon, 18)} />From: {it.name.toLowerCase()}</a>
+              <h3>{g.title}</h3>
+              <p>{g.summary}</p>
+              {g.adult && <p class="adult">Needs a grown-up</p>}
+            </article>
+          );
+        })}
       </div>
     </section>
   ))}
+
+  <section class="showus">
+    <h2>Made something? Show us</h2>
+    <p>Post a photo on Facebook or Instagram and tag The Quarry, or email it to <a href="mailto:editor@thequarry.media?subject=My%20recycling%20make">editor@thequarry.media</a>. Please send photos of the makes, not children's faces or full names.</p>
+    <p style="margin:0">Got an idea for your recycling? <a href="mailto:editor@thequarry.media?subject=Recycling%20make%20idea">Send it to us</a> and we might turn it into a guide, credited to you.</p>
+  </section>
 </Base>

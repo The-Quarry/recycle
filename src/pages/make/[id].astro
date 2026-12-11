@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { makeArt } from '../../lib/makeart.js';
+
+export async function getStaticPaths() {
+  const items = new Map((await getCollection('items')).map((i) => [i.data.id, i.data]));
+  const guides = (await getCollection('guides')).map((g) => g.data).filter((g) => g.steps);
+  return guides.map((g) => {
+    const from = g.items.map((id) => {
+      const it = items.get(id);
+      if (!it) throw new Error(`Guide ${g.id} refers to unknown item ${id}`);
+      return it;
+    });
+    return { params: { id: g.id }, props: { guide: g, from } };
+  });
+}
+
+const { guide, from } = Astro.props;
+const description = `${guide.title}: a Christmas make from your recycling. ${guide.intro}`;
+---
+<Base title={`${guide.title}: things to make from your recycling | The Quarry`} description={description}
+  heading="Things to make" ownH1 image={`/og/make/${guide.id}.png`}>
+  <a class="back" href="/make/">← All things to make</a>
+  <h1 class="itemh">{guide.title}</h1>
+  <div class="guide-hero"><Fragment set:html={makeArt(guide.art, 220, guide.title)} /></div>
+  <p style="font-size:16px">{guide.intro}</p>
+  <ul class="facts">
+    <li>Time: {guide.time}</li>
+    <li>Age: {guide.age}</li>
+    {guide.adult && <li class="grown">Some steps need a grown-up</li>}
+  </ul>
+
+  <h2>You'll need</h2>
+  <ul class="needs">{guide.needs!.map((n) => <li>{n}</li>)}</ul>
+
+  <h2>What to do</h2>
+  <ol class="steps">
+    {guide.steps!.map((s) => <li><span>{s.adult && <span class="gu">Grown-up</span>}{s.text}</span></li>)}
+  </ol>
+
+  <h2>When you've finished</h2>
+  <p>{guide.leftovers} Not sure about something? Check {from.map((f, n) => <>{n > 0 && ' or '}<a href={`/${f.id}/`}>{f.name.toLowerCase()}</a></>)}, or search the <a href="/">recycling checker</a>.</p>
+
+  <section class="showus">
+    <h2>Made one? Show us</h2>
+    <p>Post a photo of your make on Facebook or Instagram and tag The Quarry, or email it to <a href="mailto:editor@thequarry.media?subject=My%20recycling%20make">editor@thequarry.media</a>. We may share some of them, with your permission.</p>
+    <p>Please send photos of the makes, not children's faces or full names.</p>
+    <p style="margin:0">Got a better idea for your recycling? <a href="mailto:editor@thequarry.media?subject=Recycling%20make%20idea">Send it to us</a> and we might turn it into a guide, credited to you.</p>
+  </section>
+</Base>

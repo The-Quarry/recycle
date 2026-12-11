@@ -1,0 +1,684 @@
+[
+  {
+    "id": "space-rocket",
+    "title": "Space rocket",
+    "items": [
+      "plastic-bottles"
+    ],
+    "tags": [
+      "space"
+    ],
+    "summary": "Cover a bottle in foil or paint, tape on card fins and a cone nose, and add bottle-top portholes."
+  },
+  {
+    "id": "skittles",
+    "title": "Skittles",
+    "items": [
+      "plastic-bottles"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Put a little sand or water in six bottles, screw the lids on tight, number them and roll a ball."
+  },
+  {
+    "id": "bird-feeder",
+    "title": "Bird feeder",
+    "items": [
+      "plastic-bottles"
+    ],
+    "tags": [
+      "garden"
+    ],
+    "summary": "An adult cuts two small holes opposite each other and pushes a wooden spoon through as a perch. Fill with seed and hang it up.",
+    "adult": true
+  },
+  {
+    "id": "watering-can",
+    "title": "Watering can",
+    "items": [
+      "milk-bottles"
+    ],
+    "tags": [
+      "garden"
+    ],
+    "summary": "An adult makes small holes in the lid with a skewer. Fill the bottle and sprinkle.",
+    "adult": true
+  },
+  {
+    "id": "sandpit-scoop",
+    "title": "Sandpit scoop",
+    "items": [
+      "milk-bottles"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "An adult cuts the bottom off at an angle, keeping the handle. Tape over the cut edge.",
+    "adult": true
+  },
+  {
+    "id": "string-telephone",
+    "title": "String telephone",
+    "items": [
+      "yoghurt-pots"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "An adult pokes a hole in the base of two pots. Thread string through, knot it, pull it tight and talk.",
+    "adult": true
+  },
+  {
+    "id": "yoghurt-pot-bells",
+    "title": "Yoghurt pot bells",
+    "items": [
+      "yoghurt-pots"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "Small yoghurt pots look like bells when you turn them upside down. Wrap them in foil for a shiny finish.",
+    "art": "bells",
+    "intro": "Small yoghurt pots look like bells when you turn them upside down. Wrap them in foil for a shiny finish.",
+    "needs": [
+      "Small yoghurt pots, washed and dried",
+      "Foil, or paint",
+      "Ribbon",
+      "A bead for each bell",
+      "A pencil or skewer"
+    ],
+    "time": "30 minutes",
+    "age": "3 and up",
+    "steps": [
+      {
+        "text": "Wash and dry the pots and peel off any labels."
+      },
+      {
+        "text": "Wrap each pot in foil, or paint it. Poster paint sticks better if you mix in a little PVA glue."
+      },
+      {
+        "text": "Make a small hole in the base of each pot with a pencil or skewer.",
+        "adult": true
+      },
+      {
+        "text": "Push ribbon through the hole from the outside and tie a bead on the end inside: that's the clapper."
+      },
+      {
+        "text": "Hang the bells upside down on the tree, or tie a bunch together for the front door."
+      }
+    ],
+    "leftovers": "Peel-off lids go in the black bag. Spare pots, rinsed, go in the blue bag.",
+    "adult": true
+  },
+  {
+    "id": "boat",
+    "title": "Boat",
+    "items": [
+      "tubs"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Float an ice cream tub with a straw mast and a paper sail stuck on with modelling clay."
+  },
+  {
+    "id": "pencil-pot",
+    "title": "Pencil pot",
+    "items": [
+      "food-tins"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "An adult checks the rim is smooth and covers it with tape. Wrap the tin in paper and decorate.",
+    "adult": true
+  },
+  {
+    "id": "foil-stars",
+    "title": "Foil stars",
+    "items": [
+      "foil"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "Used foil, wiped clean, makes shiny stars that catch the tree lights.",
+    "art": "foilstars",
+    "intro": "Used foil, wiped clean, makes shiny stars that catch the tree lights.",
+    "needs": [
+      "Clean foil (used foil is fine once wiped)",
+      "A scrap of card",
+      "Scissors",
+      "Thread",
+      "Optional: a stick to make a mobile"
+    ],
+    "time": "15 minutes",
+    "age": "3 and up",
+    "steps": [
+      {
+        "text": "Wipe or rinse used foil and let it dry."
+      },
+      {
+        "text": "Cut a star from the card."
+      },
+      {
+        "text": "Wrap foil around it, smoothing the folds flat at the back. Or roll foil into long sausages and bend them into star shapes."
+      },
+      {
+        "text": "Twist a little loop of foil at one point, or tie on thread."
+      },
+      {
+        "text": "For a mobile, tie several stars at different lengths to a stick."
+      }
+    ],
+    "leftovers": "Scrunch clean foil scraps into a ball and put them in the blue bag.",
+    "adult": false
+  },
+  {
+    "id": "bottle-top-snowman",
+    "title": "Bottle-top snowman",
+    "items": [
+      "bottle-tops"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "Three plastic bottle tops make a snowman for the tree or the fridge.",
+    "art": "snowman",
+    "intro": "Three plastic bottle tops make a snowman for the tree or the fridge.",
+    "needs": [
+      "Three plastic bottle tops of the same size",
+      "White paint, unless the tops are already white",
+      "A strip of card or ribbon",
+      "Glue",
+      "A black pen",
+      "Orange paper and a scrap of fabric or ribbon"
+    ],
+    "time": "20 minutes, plus drying time",
+    "age": "3 and up",
+    "steps": [
+      {
+        "text": "Paint the tops white if they aren't already, and let them dry."
+      },
+      {
+        "text": "Glue them in a column on a strip of card or ribbon."
+      },
+      {
+        "text": "Draw eyes, a mouth and buttons with the black pen."
+      },
+      {
+        "text": "Add a small orange paper nose, and tie a scrap of ribbon between the top two as a scarf."
+      },
+      {
+        "text": "Hang it on the tree, or glue a magnet on the back for the fridge."
+      }
+    ],
+    "leftovers": "Spare bottle tops go in the blue bag.",
+    "adult": false
+  },
+  {
+    "id": "game-counters",
+    "title": "Game counters",
+    "items": [
+      "bottle-tops"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Use different coloured tops as counters for draughts or noughts and crosses."
+  },
+  {
+    "id": "papier-mach-planets",
+    "title": "Papier-mâché planets",
+    "items": [
+      "newspapers"
+    ],
+    "tags": [
+      "space",
+      "papier-mache"
+    ],
+    "summary": "Blow up balloons, cover them in strips of newspaper dipped in flour-and-water paste, let them dry, pop the balloons and paint your solar system."
+  },
+  {
+    "id": "papier-mach-bowl",
+    "title": "Papier-mâché bowl",
+    "items": [
+      "newspapers"
+    ],
+    "tags": [
+      "papier-mache"
+    ],
+    "summary": "Cover a bowl in cling film, layer on pasted newspaper strips, leave to dry for a day, lift it off and paint it."
+  },
+  {
+    "id": "pirate-hat",
+    "title": "Pirate hat",
+    "items": [
+      "newspapers"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Fold a double sheet into a hat, then decorate it."
+  },
+  {
+    "id": "magazine-paper-chains",
+    "title": "Magazine paper chains",
+    "items": [
+      "magazines"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "Old magazines, catalogues and plain wrapping paper make bright paper chains for free. Easy enough for the youngest helpers.",
+    "art": "chain",
+    "intro": "Old magazines, catalogues and plain wrapping paper make bright paper chains for free. Easy enough for the youngest helpers.",
+    "needs": [
+      "Old magazines, catalogues or plain wrapping paper",
+      "A ruler and pencil",
+      "Child-safe scissors",
+      "A glue stick or a little sticky tape"
+    ],
+    "time": "20 minutes upwards",
+    "age": "3 and up",
+    "steps": [
+      {
+        "text": "Pick the most colourful pages. Big blocks of colour look best."
+      },
+      {
+        "text": "Draw lines across the page about 3cm apart and cut along them to make strips."
+      },
+      {
+        "text": "Bend the first strip into a ring and glue or tape the ends together."
+      },
+      {
+        "text": "Thread the next strip through the ring, close it, and keep going."
+      },
+      {
+        "text": "Hang it across a window or along a shelf. Try a race: who can make the longest chain in ten minutes?"
+      }
+    ],
+    "leftovers": "Paper offcuts go in the clear bag, unless they have glitter or foil on them.",
+    "adult": false
+  },
+  {
+    "id": "paper-beads",
+    "title": "Paper beads",
+    "items": [
+      "magazines"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Cut long thin triangles, roll each one tightly around a straw from the wide end, glue the tip and thread them."
+  },
+  {
+    "id": "spaceship-you-can-sit-in",
+    "title": "Spaceship you can sit in",
+    "items": [
+      "cardboard-boxes"
+    ],
+    "tags": [
+      "space"
+    ],
+    "summary": "Use a big box. An adult cuts a window, then add foil, a paper-plate steering wheel and bottle-top buttons.",
+    "adult": true
+  },
+  {
+    "id": "robot-costume",
+    "title": "Robot costume",
+    "items": [
+      "cardboard-boxes"
+    ],
+    "tags": [
+      "space",
+      "games"
+    ],
+    "summary": "Cut holes for head and arms in a box that fits over the body, and add tubes, bottle tops and foil dials.",
+    "adult": true
+  },
+  {
+    "id": "cardboard-stars",
+    "title": "Cardboard stars",
+    "items": [
+      "cardboard-boxes"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "Delivery boxes become tree decorations. Paint them, or leave them plain for a natural look.",
+    "art": "star",
+    "intro": "Delivery boxes become tree decorations. Paint them, or leave them plain for a natural look.",
+    "needs": [
+      "A cardboard box",
+      "Paper and a pencil to make a template",
+      "Scissors (strong ones for a grown-up)",
+      "Paint and a brush",
+      "Thread or string"
+    ],
+    "time": "30 minutes, plus drying time",
+    "age": "4 and up, with a grown-up cutting",
+    "steps": [
+      {
+        "text": "Draw a star on paper and cut it out to use as a template."
+      },
+      {
+        "text": "Draw around the template on the cardboard as many times as you like."
+      },
+      {
+        "text": "Cut out the stars. Thick cardboard is hard work, so a grown-up may need to do this part.",
+        "adult": true
+      },
+      {
+        "text": "Paint the stars. Once dry, add dots or patterns."
+      },
+      {
+        "text": "Make a small hole near one point with a pencil.",
+        "adult": true
+      },
+      {
+        "text": "Thread it and hang it. For a 3D star, cut a slot halfway into two stars and slide them together."
+      }
+    ],
+    "leftovers": "Flatten any cardboard you have left and put it in the clear bag.",
+    "adult": true
+  },
+  {
+    "id": "cereal-box-gift-tags",
+    "title": "Cereal box gift tags",
+    "items": [
+      "cereal-boxes"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "The plain grey inside of a cereal box is just right for gift tags. One box makes enough for every present.",
+    "art": "tags",
+    "intro": "The plain grey inside of a cereal box is just right for gift tags. One box makes enough for every present.",
+    "needs": [
+      "An empty cereal box",
+      "A pencil and ruler",
+      "Scissors",
+      "A hole punch, or a pencil",
+      "Ribbon or string",
+      "Pens, stickers or paper scraps"
+    ],
+    "time": "20 minutes",
+    "age": "4 and up",
+    "steps": [
+      {
+        "text": "Open the box out flat, plain grey side up."
+      },
+      {
+        "text": "Draw tag shapes: rectangles with the corners cut off at one end, or stars, trees and circles."
+      },
+      {
+        "text": "Cut them out."
+      },
+      {
+        "text": "Punch a hole near the top. If you use a pencil, a grown-up should do it.",
+        "adult": true
+      },
+      {
+        "text": "Decorate the grey side and write \"To\" and \"From\"."
+      },
+      {
+        "text": "Thread ribbon or string through the hole."
+      }
+    ],
+    "leftovers": "Card offcuts go in the clear bag. The plastic bag from inside the box goes in the black bag.",
+    "adult": true
+  },
+  {
+    "id": "puppet-theatre",
+    "title": "Puppet theatre",
+    "items": [
+      "cereal-boxes"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Cut a window in the front of a large box, add paper curtains and make card puppets on sticks."
+  },
+  {
+    "id": "rocket",
+    "title": "Rocket",
+    "items": [
+      "card-tubes"
+    ],
+    "tags": [
+      "space"
+    ],
+    "summary": "Wrap a tube in foil or paint it, add a card cone for the nose and three card fins at the bottom."
+  },
+  {
+    "id": "toilet-roll-reindeer",
+    "title": "Toilet roll reindeer",
+    "items": [
+      "card-tubes"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "A whole herd from the toilet roll tubes that pile up over Christmas. Line them up on the windowsill or use them as place markers on the Christmas table.",
+    "art": "reindeer",
+    "intro": "A whole herd from the toilet roll tubes that pile up over Christmas. Line them up on the windowsill or use them as place markers on the Christmas table.",
+    "needs": [
+      "A toilet roll tube",
+      "Brown paint, or brown paper and glue",
+      "A scrap of card for the antlers (the inside of a cereal box works well)",
+      "Two googly eyes, or a black pen",
+      "A red pompom, button or circle of red paper for the nose",
+      "PVA glue or a glue stick",
+      "Child-safe scissors"
+    ],
+    "time": "30 minutes, plus drying time",
+    "age": "3 and up with help, 6 and up mostly on their own",
+    "steps": [
+      {
+        "text": "Paint the tube brown, or wrap it in brown paper and glue it down. Leave it to dry."
+      },
+      {
+        "text": "Draw two antlers on the scrap of card. For easy antlers, draw around your hand with your fingers spread."
+      },
+      {
+        "text": "Cut the antlers out."
+      },
+      {
+        "text": "Cut two short slits opposite each other at the top of the tube and slot the antlers in. Or glue them just inside the rim.",
+        "adult": true
+      },
+      {
+        "text": "Stick on the eyes and the red nose, then draw a smile."
+      },
+      {
+        "text": "Add a ribbon or paper collar if you like, then make the rest of the herd."
+      }
+    ],
+    "leftovers": "Plain card offcuts go in the clear bag.",
+    "adult": true
+  },
+  {
+    "id": "binoculars",
+    "title": "Binoculars",
+    "items": [
+      "card-tubes"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Tape two tubes side by side, decorate them and add a string strap."
+  },
+  {
+    "id": "egg-box-baubles",
+    "title": "Egg box baubles",
+    "items": [
+      "egg-boxes"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "The cups from a cardboard egg box make bright little baubles. Glue two together for a round one.",
+    "adult": true,
+    "art": "baubles",
+    "intro": "The cups from a cardboard egg box make bright little baubles. Glue two together for a round one.",
+    "needs": [
+      "A cardboard egg box",
+      "Paint and a brush",
+      "Ribbon or string",
+      "PVA glue",
+      "A pencil",
+      "Scissors",
+      "Optional: paper scraps, buttons or stickers to decorate"
+    ],
+    "time": "40 minutes, plus drying time",
+    "age": "4 and up",
+    "steps": [
+      {
+        "text": "Cut the cups apart and trim the edges so they are neat.",
+        "adult": true
+      },
+      {
+        "text": "Paint each cup inside and out, then leave them to dry."
+      },
+      {
+        "text": "Decorate them with dots, stripes or paper scraps."
+      },
+      {
+        "text": "For a round bauble, glue two cups rim to rim and let the glue set."
+      },
+      {
+        "text": "Make a small hole in the top with the point of a pencil.",
+        "adult": true
+      },
+      {
+        "text": "Thread ribbon through, knot it on the inside and hang it on the tree."
+      }
+    ],
+    "leftovers": "The rest of the egg box goes in the clear bag."
+  },
+  {
+    "id": "caterpillar",
+    "title": "Caterpillar",
+    "items": [
+      "egg-boxes"
+    ],
+    "tags": [
+      "games"
+    ],
+    "summary": "Cut a strip of cups, paint it, and add pipe-cleaner antennae and eyes."
+  },
+  {
+    "id": "seed-starters",
+    "title": "Seed starters",
+    "items": [
+      "egg-boxes"
+    ],
+    "tags": [
+      "garden"
+    ],
+    "summary": "Fill each cup with compost and sow a seed. Plant the cup straight into the ground when the seedling is big enough."
+  },
+  {
+    "id": "jar-snow-globe",
+    "title": "Jar snow globe",
+    "items": [
+      "glass-jars"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "A jam jar and a small toy make a snow globe to shake on Christmas morning. This one needs a grown-up throughout because of the glass and the strong glue.",
+    "adult": true,
+    "art": "globe",
+    "intro": "A jam jar and a small toy make a snow globe to shake on Christmas morning. This one needs a grown-up throughout because of the glass and the strong glue.",
+    "needs": [
+      "A clean glass jar with a lid that screws on tightly",
+      "A small waterproof figure: a plastic animal or a toy tree",
+      "Strong waterproof glue (for a grown-up to use)",
+      "Water",
+      "A few drops of glycerine, from the baking aisle",
+      "White sequins or small beads"
+    ],
+    "time": "30 minutes, plus leaving the glue to set overnight",
+    "age": "5 and up, with a grown-up throughout",
+    "steps": [
+      {
+        "text": "Glue the figure to the inside of the lid and leave it to set, ideally overnight.",
+        "adult": true
+      },
+      {
+        "text": "Fill the jar almost to the top with water."
+      },
+      {
+        "text": "Add a few drops of glycerine so the snow falls slowly, then a spoonful of sequins."
+      },
+      {
+        "text": "Screw the lid on tightly with the figure inside. Wrapping tape around the lid helps stop leaks.",
+        "adult": true
+      },
+      {
+        "text": "Turn it over and shake. Keep it somewhere it can't fall."
+      }
+    ],
+    "leftovers": "If it doesn't work out, rinse the jar and put it in the glass bag. The metal lid goes in the blue bag."
+  },
+  {
+    "id": "jar-lantern",
+    "title": "Jar lantern",
+    "items": [
+      "glass-jars"
+    ],
+    "tags": [
+      "christmas"
+    ],
+    "summary": "Tissue paper turns an empty jar into a glowing lantern. Use a battery tea light, never a real candle.",
+    "adult": true,
+    "art": "lantern",
+    "intro": "Tissue paper turns an empty jar into a glowing lantern. Use a battery tea light, never a real candle.",
+    "needs": [
+      "A clean glass jar with the label soaked off",
+      "Coloured tissue paper",
+      "PVA glue mixed half and half with water",
+      "A paintbrush",
+      "A battery tea light",
+      "Optional: string for a handle"
+    ],
+    "time": "30 minutes, plus drying overnight",
+    "age": "4 and up",
+    "steps": [
+      {
+        "text": "Soak the label off the jar and dry it well."
+      },
+      {
+        "text": "Tear the tissue paper into small pieces."
+      },
+      {
+        "text": "Brush glue onto a patch of the jar, press tissue onto it, and brush more glue over the top. Overlap the colours until the jar is covered."
+      },
+      {
+        "text": "Leave it to dry overnight."
+      },
+      {
+        "text": "For a handle, tie string tightly around the neck of the jar.",
+        "adult": true
+      },
+      {
+        "text": "Switch on a battery tea light and put it inside. Never use a real candle."
+      }
+    ],
+    "leftovers": "Keep spare tissue paper for next time."
+  },
+  {
+    "id": "foil-aliens",
+    "title": "Foil aliens and astronauts",
+    "items": [
+      "foil"
+    ],
+    "tags": [
+      "space"
+    ],
+    "summary": "Scrunch and twist clean foil into aliens, rockets or tiny astronauts."
+  }
+]

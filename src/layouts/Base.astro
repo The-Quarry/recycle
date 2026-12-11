@@ -6,8 +6,10 @@ interface Props {
   description: string;
   heading?: string;
   ownH1?: boolean;
+  image?: string;
 }
-const { title, description, heading = 'Which bag?', ownH1 = false } = Astro.props;
+const { title, description, heading = 'Which bag?', ownH1 = false, image = '/og/default.png' } = Astro.props;
+const imageUrl = new URL(image, Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -22,6 +24,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="The Quarry" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f8fd98" />
     <link rel="icon" href="/thequarry-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
