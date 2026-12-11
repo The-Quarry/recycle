@@ -7,7 +7,7 @@
 
   /* Bag colours, close to Guernsey Waste's own guide */
   --v-blue: #1d8fd6; --v-glass: #0f8a80; --v-food: #c8a476; --v-black: #111111;
-  --v-hwrc: #60A07D; --v-green: #2f6b3f; --v-special: #d7261e;
+  --v-hwrc: #60A07D; --v-green: #2f6b3f; --v-special: #d7261e; --v-elsewhere: #6a4c9c;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -60,7 +60,8 @@ html.embed main { padding-top: 10px; }
 .v-hwrc { background: var(--v-hwrc); color: var(--ink); }
 .v-green { background: var(--v-green); color: #fff; }
 .v-special { background: var(--v-special); color: #fff; }
-.v-split { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+.v-elsewhere { background: var(--v-elsewhere); color: #fff; }
+.v-split, .v-depends { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
 
 .banner { border-radius: var(--radius); padding: 18px 18px 16px; margin: 6px 0 16px; border: 1.5px solid var(--ink); }
 .banner .goes { font-size: 13px; font-weight: 500; margin: 0; opacity: .9; }

@@ -7,7 +7,7 @@ export async function GET() {
     name: data.name,
     icon: data.icon,
     synonyms: data.synonyms,
-    verdict: data.parts ? 'split' : data.verdict,
+    verdict: data.parts ? (data.depends ? 'depends' : 'split') : data.verdict,
   }));
   return new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } });
 }

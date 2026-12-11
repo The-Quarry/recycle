@@ -28,7 +28,7 @@ const max = Math.max(...chart.bars.map((b) => b.value));
     <h2 id="top-h">The items people get wrong most</h2>
     <ul class="tiles">
       {top.map((i) => (
-        <li><a href={`/${i.id}/`}><span class="tn"><Fragment set:html={icon(i.icon, 26)} />{i.name}</span><span class={`v v-${i.parts ? 'split' : i.verdict}`}>{VERDICTS[i.parts ? 'split' : i.verdict].chip}</span></a></li>
+        <li><a href={`/${i.id}/`}><span class="tn"><Fragment set:html={icon(i.icon, 26)} />{i.name}</span><span class={`v v-${i.parts ? (i.depends ? 'depends' : 'split') : i.verdict}`}>{VERDICTS[i.parts ? (i.depends ? 'depends' : 'split') : i.verdict].chip}</span></a></li>
       ))}
     </ul>
     <p class="small"><a href="/a-z/">See all {items.length} items, A to Z</a> · <a href="/bags/">What goes in each bag</a></p>

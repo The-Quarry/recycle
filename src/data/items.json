@@ -471,18 +471,38 @@
       "spray can",
       "furniture polish",
       "air freshener",
-      "shaving foam"
+      "shaving foam",
+      "half full aerosol",
+      "part used aerosol",
+      "full aerosol"
     ],
     "verdict": "blue",
-    "reason": "Empty aerosols go in the blue bag, with their plastic lids.",
+    "reason": "Empty aerosols go in the blue bag. Take the plastic lid off; it can go in the blue bag too. An aerosol with anything left in it must not go in any bag: take it to Longue Hougue, free of charge.",
     "tips": [
-      "Make sure it is empty.",
-      "Leave the plastic lid on."
+      "Don't pierce or crush aerosols."
     ],
     "source": {
-      "name": "gov.gg: Let's get it right, Guernsey",
-      "url": "https://www.gov.gg/letsgetitright"
-    }
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
+    },
+    "parts": [
+      {
+        "part": "Empty can",
+        "verdict": "blue",
+        "icon": "spray"
+      },
+      {
+        "part": "Plastic lid, taken off",
+        "verdict": "blue",
+        "icon": "lid"
+      },
+      {
+        "part": "Still has contents in it",
+        "verdict": "hwrc",
+        "icon": "spray"
+      }
+    ],
+    "depends": true
   },
   {
     "id": "foil",
@@ -590,7 +610,10 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    }
+    },
+    "tips": [
+      "Rinse and squash before recycling."
+    ]
   },
   {
     "id": "juice-cartons",
@@ -611,7 +634,10 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    }
+    },
+    "tips": [
+      "Rinse and squash before recycling."
+    ]
   },
   {
     "id": "food-cartons",
@@ -631,7 +657,10 @@
     "source": {
       "name": "gov.gg: Let's get it right, Guernsey",
       "url": "https://www.gov.gg/letsgetitright"
-    }
+    },
+    "tips": [
+      "Rinse and squash before recycling."
+    ]
   },
   {
     "id": "newspapers",
@@ -784,7 +813,7 @@
     "reason": "Cardboard packaging goes in the clear bag, as long as it fits in the bag.",
     "tips": [
       "Flatten boxes to save space.",
-      "Boxes too big for the bag can go free of charge to Longue Hougue as bulky cardboard."
+      "Large boxes, such as from a TV or flat-pack furniture, go free of charge to Longue Hougue."
     ],
     "related": [
       "pizza-boxes"
@@ -984,7 +1013,8 @@
     },
     "reuse": [
       "Fold it away and use it again next year."
-    ]
+    ],
+    "depends": true
   },
   {
     "id": "pizza-boxes",
@@ -1118,14 +1148,27 @@
       "pint glass"
     ],
     "verdict": "hwrc",
-    "reason": "Drinking glasses cannot go in the glass bag, but Longue Hougue takes them.",
+    "reason": "Drinking glasses can't go in the glass bag. If they're in good condition, give them to a charity shop; broken ones go to Longue Hougue.",
     "tips": [
       "Wrap broken glass safely before you take it."
     ],
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
-    }
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    },
+    "parts": [
+      {
+        "part": "Good condition",
+        "verdict": "elsewhere",
+        "icon": "wineglass"
+      },
+      {
+        "part": "Broken",
+        "verdict": "hwrc",
+        "icon": "wineglass"
+      }
+    ],
+    "depends": true
   },
   {
     "id": "pyrex",
@@ -1138,11 +1181,24 @@
       "baking dish"
     ],
     "verdict": "hwrc",
-    "reason": "Pyrex cannot go in the glass bag, but Longue Hougue takes it.",
+    "reason": "Pyrex can't go in the glass bag. Good-condition dishes can go to a charity shop; broken ones go to Longue Hougue.",
     "source": {
-      "name": "gov.gg: Household recycling and bin collections",
-      "url": "https://www.gov.gg/mybinnight"
-    }
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    },
+    "parts": [
+      {
+        "part": "Good condition",
+        "verdict": "elsewhere",
+        "icon": "bowl"
+      },
+      {
+        "part": "Broken",
+        "verdict": "hwrc",
+        "icon": "bowl"
+      }
+    ],
+    "depends": true
   },
   {
     "id": "window-glass",
@@ -1150,13 +1206,14 @@
     "icon": "window",
     "synonyms": [
       "pane",
-      "plate glass"
+      "plate glass",
+      "greenhouse glass"
     ],
     "verdict": "hwrc",
-    "reason": "Window glass cannot go in the glass bag. Longue Hougue takes plate glass.",
+    "reason": "Window and greenhouse glass can't go in the glass bag. Longue Hougue takes up to one 90-litre bag free; more is charged at the general waste price.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     }
   },
   {
@@ -1167,12 +1224,25 @@
       "vase"
     ],
     "verdict": "hwrc",
-    "reason": "Vases cannot go in the glass bag. Longue Hougue takes them.",
+    "reason": "Vases can't go in the glass bag. Good-condition vases can go to a charity shop; broken ones go to Longue Hougue.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     },
-    "reusable": true
+    "reusable": true,
+    "parts": [
+      {
+        "part": "Good condition",
+        "verdict": "elsewhere",
+        "icon": "wineglass"
+      },
+      {
+        "part": "Broken",
+        "verdict": "hwrc",
+        "icon": "wineglass"
+      }
+    ],
+    "depends": true
   },
   {
     "id": "crockery",
@@ -1582,7 +1652,8 @@
     "source": {
       "name": "Guernsey Waste kerbside recycling guide (PDF)",
       "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
-    }
+    },
+    "depends": true
   },
   {
     "id": "polystyrene",
@@ -1629,12 +1700,16 @@
       "car battery"
     ],
     "verdict": "hwrc",
-    "reason": "Batteries and electrical items are a fire and damage hazard at the processing stage, so they must never go in any kerbside bag.",
+    "reason": "Batteries can cause fires if they are damaged, so they must never go in any kerbside bag. Household batteries can go in the collection tubes at Waitrose (both stores), the Co-op Grand Marché in St Martin, Aladdin's Cave and every school, or to Longue Hougue.",
     "top": true,
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
-    }
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
+    },
+    "tips": [
+      "Car batteries go to Longue Hougue.",
+      "Batteries built into things (watches, calculators, laptops, cameras, toys) can go to Longue Hougue with the item, free of charge."
+    ]
   },
   {
     "id": "vapes",
@@ -1646,15 +1721,12 @@
       "disposable vape",
       "vape pen"
     ],
-    "verdict": "special",
-    "reason": "Vapes contain batteries, which are a fire risk once crushed with other waste. Never put them in any kerbside bag.",
-    "tips": [
-      "Guernsey Waste lists vapes among items with separate recycling facilities. Ask at Longue Hougue or call 01481 221234."
-    ],
+    "verdict": "hwrc",
+    "reason": "Vapes contain batteries and valuable materials that can cause fires in bins and recycling bags. Take them to Longue Hougue.",
     "top": true,
     "source": {
-      "name": "gov.gg: Let's get it right, Guernsey",
-      "url": "https://www.gov.gg/letsgetitright"
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
     }
   },
   {
@@ -1669,17 +1741,21 @@
       "laptop",
       "computer",
       "electric toothbrush",
-      "phone charger"
+      "phone charger",
+      "iron",
+      "printer",
+      "computer tower",
+      "smart speaker"
     ],
     "verdict": "hwrc",
-    "reason": "Batteries and electrical items are a fire and damage hazard at the processing stage, so they must never go in any kerbside bag. Small electricals are free to drop off.",
+    "reason": "Electrical items are free to drop off at Longue Hougue. They often hide batteries, which are a fire risk in kerbside bags.",
     "tips": [
       "Take batteries out first if you can, or hand the item to staff."
     ],
     "top": true,
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
     },
     "reusable": true
   },
@@ -1710,14 +1786,18 @@
       "tablet"
     ],
     "verdict": "hwrc",
-    "reason": "Batteries and electrical items are a fire and damage hazard at the processing stage, so they must never go in any kerbside bag.",
+    "reason": "Phones contain lithium batteries, which can catch fire. Longue Hougue recycles them, and the JT and Sure shops on the High Street take unwanted handsets.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
     },
     "reusable": true,
     "reuse": [
       "Wipe your data first: use the phone's reset option."
+    ],
+    "tips": [
+      "Wipe your data first: use the phone's reset option.",
+      "Some online recycling companies will pay for old phones."
     ]
   },
   {
@@ -1756,7 +1836,10 @@
       "name": "gov.gg: Household Waste & Recycling Centre",
       "url": "https://gov.gg/HWRC"
     },
-    "reusable": true
+    "reusable": true,
+    "tips": [
+      "Guernsey Waste's bulk refuse service can collect up to five large items for a fee: gov.gg/bulkrefuse."
+    ]
   },
   {
     "id": "tvs",
@@ -1766,7 +1849,8 @@
       "tv",
       "television",
       "monitor",
-      "screen"
+      "screen",
+      "computer monitor"
     ],
     "verdict": "hwrc",
     "reason": "TVs and screens are recycled at Longue Hougue. A charge applies; see gov.gg/HWRC.",
@@ -1787,11 +1871,24 @@
       "lightbulb"
     ],
     "verdict": "hwrc",
-    "reason": "Fluorescent tubes and low-energy bulbs are recycled at Longue Hougue.",
+    "reason": "Fluorescent tubes and low-energy bulbs go to Longue Hougue. Old-style filament bulbs go in the black bag.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
-    }
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    },
+    "parts": [
+      {
+        "part": "Fluorescent tube or low-energy bulb",
+        "verdict": "hwrc",
+        "icon": "bulb"
+      },
+      {
+        "part": "Old-style filament bulb",
+        "verdict": "black",
+        "icon": "bulb"
+      }
+    ],
+    "depends": true
   },
   {
     "id": "cds-dvds",
@@ -1820,11 +1917,11 @@
       "video",
       "cassette"
     ],
-    "verdict": "hwrc",
-    "reason": "VHS tapes are taken for disposal at Longue Hougue. A charge applies.",
+    "verdict": "black",
+    "reason": "VHS tapes go in the black bag. You can also take them to Longue Hougue, where a charge applies.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     }
   },
   {
@@ -1840,13 +1937,10 @@
       "curtains"
     ],
     "verdict": "hwrc",
-    "reason": "Clothes and textiles cannot go in the kerbside bags. Longue Hougue recycles them; please bag them first.",
-    "tips": [
-      "Good-condition clothes can go to a charity shop."
-    ],
+    "reason": "Clothes, bedding, curtains and shoes in pairs that can still be worn or used go to charity shops. Anything past reuse goes to Longue Hougue: mark the bag \"rags\".",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     },
     "reusable": true
   },
@@ -1859,10 +1953,10 @@
       "boots"
     ],
     "verdict": "hwrc",
-    "reason": "Longue Hougue recycles shoes with clothing and textiles.",
+    "reason": "Shoes in pairs that can still be worn go to charity shops. Worn-out shoes go to Longue Hougue with textiles, marked \"rags\".",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     },
     "reusable": true
   },
@@ -1935,10 +2029,10 @@
       "seed tray"
     ],
     "verdict": "hwrc",
-    "reason": "Only bottles, tubs, trays and pots from food, drink, toiletries and cleaning products go in the blue bag. Other hard plastics are recycled separately at Longue Hougue.",
+    "reason": "Flower pots of all types and sizes go to Longue Hougue.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     }
   },
   {
@@ -1966,13 +2060,21 @@
       "cutlery",
       "tools",
       "scrap metal",
-      "metal"
+      "metal",
+      "hand tools",
+      "hammer",
+      "saw",
+      "nails",
+      "screws",
+      "metal pipe",
+      "kitchen knife",
+      "knives"
     ],
     "verdict": "hwrc",
-    "reason": "These are scrap metal. Longue Hougue takes metal free of charge.",
+    "reason": "Metal goes to Longue Hougue free of charge: pans, cutlery, hand tools, nails, screws, metal furniture, poles and pipes.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     },
     "reusable": true
   },
@@ -1987,10 +2089,10 @@
       "motor oil"
     ],
     "verdict": "hwrc",
-    "reason": "Longue Hougue recycles cooking and motor oil.",
+    "reason": "Longue Hougue takes motor oil and vegetable oil.",
     "source": {
-      "name": "gov.gg: Household Waste & Recycling Centre",
-      "url": "https://gov.gg/HWRC"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
     }
   },
   {
@@ -2036,7 +2138,10 @@
     "source": {
       "name": "gov.gg: Household Waste & Recycling Centre",
       "url": "https://gov.gg/HWRC"
-    }
+    },
+    "tips": [
+      "Guernsey Waste's bulk refuse service can collect mattresses for a fee: gov.gg/bulkrefuse."
+    ]
   },
   {
     "id": "furniture",
@@ -2052,7 +2157,8 @@
     "verdict": "hwrc",
     "reason": "Furniture in good condition can go to the Reuse Centre at Longue Hougue. Charges apply to large items and to furniture taken for disposal.",
     "tips": [
-      "Try a charity, bisi.gg or tig.gg first."
+      "Try a charity shop, bisi.gg or tig.gg first.",
+      "Guernsey Waste's bulk refuse service can collect up to five large items for a fee: gov.gg/bulkrefuse."
     ],
     "source": {
       "name": "gov.gg: Household Waste & Recycling Centre",
@@ -2104,10 +2210,283 @@
       "weeds"
     ],
     "verdict": "green",
-    "reason": "Garden waste cannot go in the black bag. Take it to the Green Waste Site at Chouet.",
+    "reason": "Garden waste can't go in the black bag. Take it to the Green Waste Site at Mont Cuet, compost it at home, or take it to Le Friquet Garden Centre, which asks for a donation.",
     "source": {
-      "name": "Guernsey Waste kerbside recycling guide (PDF)",
-      "url": "https://www.gov.gg/CHttpHandler.ashx?id=174690&p=0"
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    },
+    "tips": [
+      "The Mont Cuet site has shorter winter hours. Check opening times at gov.gg/wasteopeningtimes."
+    ]
+  },
+  {
+    "id": "books",
+    "name": "Books",
+    "icon": "book",
+    "verdict": "clear",
+    "reason": "Books can go in the clear bag. If they're still readable, a charity shop is better.",
+    "synonyms": [
+      "paperback",
+      "hardback",
+      "book"
+    ],
+    "reusable": true,
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "vinyl-records",
+    "name": "Vinyl records",
+    "icon": "disc",
+    "verdict": "hwrc",
+    "reason": "Longue Hougue takes vinyl records of all sizes, with their sleeves.",
+    "synonyms": [
+      "records",
+      "lp",
+      "single",
+      "vinyl"
+    ],
+    "reusable": true,
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "spectacles",
+    "name": "Glasses and spectacles",
+    "icon": "specs",
+    "verdict": "elsewhere",
+    "reason": "Unwanted spectacles can go to Specsavers on Market Street (as a charity donation) or the Guernsey Blind Association, which ships them to Africa.",
+    "synonyms": [
+      "glasses",
+      "specs",
+      "reading glasses",
+      "sunglasses"
+    ],
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "currency",
+    "name": "Old coins and notes",
+    "icon": "coin",
+    "verdict": "elsewhere",
+    "reason": "Unwanted coins and notes, including foreign and pre-decimal money, can be given to Guernsey Friends of Air Search.",
+    "synonyms": [
+      "coins",
+      "foreign currency",
+      "old money",
+      "banknotes"
+    ],
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "tyres",
+    "name": "Tyres",
+    "icon": "tyre",
+    "verdict": "elsewhere",
+    "reason": "Car, bicycle and motorcycle tyres go to Target Auto Parts or Pitstop.",
+    "synonyms": [
+      "tyre",
+      "tire",
+      "bike tyre",
+      "car tyre"
+    ],
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "flares",
+    "name": "Marine flares",
+    "icon": "flame",
+    "verdict": "elsewhere",
+    "reason": "Unwanted, expired or used flares can be taken free of charge to AB Marine (White Rock), Boatworks+ (Model Yacht Pond), Marine & General Chandlery or Sunsport Marine (both St Sampson's Harbour).",
+    "synonyms": [
+      "flare",
+      "distress flare"
+    ],
+    "source": {
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
+    }
+  },
+  {
+    "id": "smoke-alarms",
+    "name": "Smoke and carbon monoxide alarms",
+    "icon": "alarm",
+    "verdict": "hwrc",
+    "reason": "Household smoke and carbon monoxide alarms go to Longue Hougue, free of charge.",
+    "synonyms": [
+      "smoke alarm",
+      "smoke detector",
+      "carbon monoxide alarm",
+      "co alarm"
+    ],
+    "source": {
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
+    }
+  },
+  {
+    "id": "fire-extinguishers",
+    "name": "Fire extinguishers",
+    "icon": "gas",
+    "verdict": "hwrc",
+    "reason": "Longue Hougue takes fire extinguishers of all types and sizes.",
+    "synonyms": [
+      "extinguisher"
+    ],
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "garden-chemicals",
+    "name": "Weedkiller, paint thinners and garden chemicals",
+    "icon": "spray",
+    "verdict": "hwrc",
+    "reason": "Containers with any product left go to Longue Hougue, free of charge, in their original container or clearly labelled. Never pour chemicals down drains or into streams.",
+    "synonyms": [
+      "weedkiller",
+      "pesticide",
+      "solvent",
+      "thinners",
+      "white spirit",
+      "chemicals",
+      "slug pellets"
+    ],
+    "parts": [
+      {
+        "part": "With product left in it",
+        "verdict": "hwrc",
+        "icon": "spray"
+      },
+      {
+        "part": "Completely empty, rinsed three times (plastic or tin)",
+        "verdict": "blue",
+        "icon": "spray"
+      }
+    ],
+    "tips": [
+      "Put the lid back on an empty, rinsed container before it goes in the blue bag.",
+      "Unlabelled containers, or more than would fit in a large crate: contact the Hazardous Waste Technical Officer on 01481 226263 for a free household collection."
+    ],
+    "source": {
+      "name": "gov.gg: Safe disposal of chemical waste",
+      "url": "https://www.gov.gg/gardenchemicals"
+    },
+    "depends": true
+  },
+  {
+    "id": "carpets",
+    "name": "Carpets and rugs",
+    "icon": "rug",
+    "verdict": "hwrc",
+    "reason": "Carpets go to Longue Hougue, cut into manageable pieces if you can. A charge applies.",
+    "synonyms": [
+      "carpet",
+      "rug",
+      "underlay"
+    ],
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "wood",
+    "name": "Wood and wooden doors",
+    "icon": "plank",
+    "verdict": "hwrc",
+    "reason": "All wood, including laminated worktops and wooden doors, goes to Longue Hougue. A charge applies.",
+    "synonyms": [
+      "timber",
+      "planks",
+      "worktop",
+      "door",
+      "pallet"
+    ],
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "suitcases",
+    "name": "Suitcases",
+    "icon": "case",
+    "verdict": "hwrc",
+    "reason": "Suitcases go to Longue Hougue. Ones made entirely of rigid plastic, or still usable, are free; others carry a charge.",
+    "synonyms": [
+      "suitcase",
+      "luggage"
+    ],
+    "reusable": true,
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "rubble",
+    "name": "Rubble, bricks and soil",
+    "icon": "box",
+    "verdict": "hwrc",
+    "reason": "Longue Hougue takes up to one 90-litre bag of rubble free per visit, and up to six rubble sacks of soil. Larger amounts go to the Longue Hougue Land Reclamation Site.",
+    "synonyms": [
+      "bricks",
+      "blocks",
+      "paving slabs",
+      "soil",
+      "hardcore",
+      "stone"
+    ],
+    "source": {
+      "name": "Guernsey Waste: Recycling and waste disposal routes for households (PDF, September 2026)",
+      "url": "https://www.gov.gg/CHttpHandler.ashx?id=99174&p=0"
+    }
+  },
+  {
+    "id": "asbestos",
+    "name": "Asbestos",
+    "icon": "warning",
+    "verdict": "elsewhere",
+    "reason": "Asbestos can be a serious health risk. It can only go to the Mont Cuet Landfill Site: bonded asbestos on Wednesdays and Fridays, 8am to noon, and fibrous asbestos by appointment on 245106. If you're unsure, contact the Health and Safety Executive on 220010.",
+    "synonyms": [
+      "asbestos sheet",
+      "asbestos roof"
+    ],
+    "source": {
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
+    }
+  },
+  {
+    "id": "munitions",
+    "name": "Ammunition and munitions",
+    "icon": "warning",
+    "verdict": "elsewhere",
+    "reason": "Don't move or bin them. Contact Guernsey Police on 01481 222222.",
+    "synonyms": [
+      "ammunition",
+      "bullets",
+      "shell",
+      "ordnance"
+    ],
+    "source": {
+      "name": "gov.gg: Check Before You Chuck",
+      "url": "https://www.gov.gg/checkb4uchuck"
     }
   }
 ]
