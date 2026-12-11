@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import site from '../data/site.json';
 
 interface Props {
   title: string;
@@ -10,6 +11,18 @@ interface Props {
 }
 const { title, description, heading = 'Which bag?', ownH1 = false, image = '/og/default.png' } = Astro.props;
 const imageUrl = new URL(image, Astro.site);
+
+// Top navigation. Item pages count as part of "Check an item".
+const path = Astro.url.pathname;
+const section = path.startsWith('/make') ? 'make' : path.startsWith('/bags') ? 'bags' : path.startsWith('/a-z') ? 'az' : 'check';
+const seasonal = site.seasonalMakes;
+const seasonOn = new Date().toISOString().slice(0, 10) <= seasonal.until;
+const nav = [
+  { id: 'check', href: '/', label: 'Check' },
+  { id: 'bags', href: '/bags/', label: 'Bag guide' },
+  { id: 'az', href: '/a-z/', label: 'A to Z' },
+  { id: 'make', href: '/make/', label: seasonOn ? seasonal.label : seasonal.afterLabel, seasonal: seasonOn },
+];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -52,6 +65,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <p class="title">{heading}</p>
       </div>
     </header>
+    <nav class="sitenav" aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} class:list={[{ seasonal: n.seasonal }]} aria-current={n.id === section ? 'page' : undefined}
+            data-until={n.seasonal ? seasonal.until : undefined} data-after={n.seasonal ? seasonal.afterLabel : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <script is:inline>
+      // The seasonal label is set at build time; this catches a site that hasn't been rebuilt since the season ended.
+      document.querySelectorAll('.sitenav a[data-until]').forEach(function (a) {
+        if (new Date().toISOString().slice(0, 10) > a.dataset.until) { a.textContent = a.dataset.after; a.classList.remove('seasonal'); }
+      });
+    </script>
     <main>
       {!ownH1 && <h1 class="sr-only">{heading === 'Which bag?' ? 'Which bag? Guernsey recycling checker' : heading}</h1>}
       <slot />
