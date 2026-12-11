@@ -9,7 +9,7 @@ const find = makeFinder(entries);
 const top = (q) => find(q, 1)[0]?.id ?? null;
 
 test('words that resemble no item find nothing', () => {
-  for (const q of ['tiger', 'tigers', 'zebra', 'money', 'coffee pods']) assert.deepEqual(find(q), [], q);
+  for (const q of ['tiger', 'tigers', 'zebra', 'giraffe', 'coffee pods']) assert.deepEqual(find(q), [], q);
 });
 
 test('everyday searches land on the right item', () => {

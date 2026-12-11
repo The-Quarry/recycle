@@ -35,6 +35,7 @@ const BAG_ART = {
   hwrc: badge('var(--v-hwrc)', '<path d="M2 21V10l10-7 10 7v11 M7 21v-8h10v8 M7 16h10"/>', '#111'),
   green: badge('var(--v-green)', '<path d="M4 20c0-9 5-14 16-16-1 10-6 16-16 16z M4 20l8-8"/>'),
   special: badge('var(--v-special)', '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M21 10v4 M5 4l14 16"/>'),
+  elsewhere: badge('var(--v-elsewhere)', '<path d="M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
   split: badge('#f8fd98', '<path d="M12 2v7 M12 9 L4 18 M12 9 L20 18 M4 18l0-5 M4 18h5 M20 18l0-5 M20 18h-5"/>', '#111'),
 };
 
@@ -93,6 +94,16 @@ export const ICONS = {
   gas: P('M8 8a4 4 0 0 1 8 0v13H8z M10 3h4v2'),
   leaf: P('M5 19c0-9 5-14 15-15-1 10-6 15-15 15z M5 19l8-8'),
   cable: P('M4 20c4 0 4-6 8-6s4-6 8-6 M18 3v5 M21 4l-3 4'),
+  book: P('M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z M20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z'),
+  specs: '<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/>' + P('M10 14c1-1 3-1 4 0 M3 14V9l2-3 M21 14V9l-2-3'),
+  coin: '<circle cx="12" cy="12" r="9"/>' + P('M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0 M12 5v2 M12 17v2'),
+  tyre: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>' + P('M12 3v3 M12 18v3 M3 12h3 M18 12h3'),
+  flame: P('M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3 0-5 1-8z'),
+  alarm: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/>' + P('M8 9h.01 M16 9h.01 M8 15h.01 M16 15h.01'),
+  rug: P('M3 7h18v10H3z M3 7l-1-1 M3 17l-1 1 M21 7l1-1 M21 17l1 1 M7 10h10 M7 14h10'),
+  plank: P('M3 8l14-4 4 3-14 4z M3 8v4l4 3v-4 M7 15l14-4V7'),
+  case: '<rect x="3" y="7" width="18" height="13" rx="2"/>' + P('M9 7V4h6v3 M3 12h18'),
+  warning: P('M12 3l10 18H2z M12 10v5 M12 18h.01'),
 };
 
 export function icon(name, size = 22) {

@@ -3,7 +3,7 @@ import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { ICONS } from './lib/icons.js';
 
-const VERDICT = z.enum(['blue', 'clear', 'glass', 'food', 'black', 'hwrc', 'green', 'special']);
+const VERDICT = z.enum(['blue', 'clear', 'glass', 'food', 'black', 'hwrc', 'green', 'elsewhere', 'special']);
 const ICON = z.enum(Object.keys(ICONS) as [string, ...string[]]);
 
 // Every item must say where it goes, why, and which official page says so.
@@ -23,6 +23,7 @@ const items = defineCollection({
     related: z.array(z.string()).optional(),
     top: z.boolean().optional(),
     seasonal: z.enum(['christmas']).optional(),
+    depends: z.boolean().optional(),
     reusable: z.boolean().optional(),
     reuse: z.array(z.string()).optional(),
     makes: z.array(z.object({

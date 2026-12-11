@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 const { item, related } = Astro.props;
 const v = VERDICTS[item.verdict];
 const kerbside = v.where === 'kerbside';
-const description = `${item.name}: ${item.parts ? 'split it up' : v.label}. ${item.reason}`;
+const description = `${item.name}: ${item.parts ? (item.depends ? 'it depends' : 'split it up') : v.label}. ${item.reason}`;
 ---
 <Base title={`${item.name}: which bag? | Guernsey recycling checker`} description={description} ownH1>
   <a class="back" href="/">← Check another item</a>
@@ -25,7 +25,7 @@ const description = `${item.name}: ${item.parts ? 'split it up' : v.label}. ${it
 
   {item.parts ? (
     <div class="banner" style="background:var(--yellow)">
-      <div><p class="goes">It depends on the part</p><p class="where">Split it up</p></div>
+      <div><p class="goes">It depends</p><p class="where">{item.depends ? 'Check which applies' : 'Split it up'}</p></div>
       <Fragment set:html={bag('split', 64)} />
     </div>
   ) : (
@@ -39,7 +39,7 @@ const description = `${item.name}: ${item.parts ? 'split it up' : v.label}. ${it
 
   {item.parts && (
     <>
-      <h3 style="margin:0 0 8px">Where each part goes</h3>
+      <h3 style="margin:0 0 8px">{item.depends ? 'Which applies?' : 'Where each part goes'}</h3>
       <ul class="parts">
         {item.parts.map((p) => (
           <li>

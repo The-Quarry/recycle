@@ -7,8 +7,10 @@ export const VERDICTS = {
   food: { label: 'Food caddy', chip: 'Food caddy', short: 'Food', where: 'kerbside' },
   black: { label: 'Black bag', chip: 'Black bag', short: 'General waste', where: 'kerbside' },
   hwrc: { label: 'Take to Longue Hougue', chip: 'Longue Hougue', short: 'Longue Hougue', where: 'dropoff' },
-  green: { label: 'Take to Chouet green waste site', chip: 'Chouet', short: 'Chouet', where: 'dropoff' },
+  green: { label: 'Take to Mont Cuet green waste site', chip: 'Mont Cuet', short: 'Mont Cuet', where: 'dropoff' },
+  elsewhere: { label: 'Take to a drop-off point', chip: 'Drop-off', short: 'Drop-off', where: 'dropoff' },
   special: { label: 'Never in a kerbside bag', chip: 'Not kerbside', short: 'Special', where: 'dropoff' },
+  depends: { label: 'It depends', chip: 'It depends', short: 'Depends', where: 'kerbside' },
   split: { label: 'Split it up', chip: 'Split it up', short: 'Split', where: 'kerbside' },
 };
 

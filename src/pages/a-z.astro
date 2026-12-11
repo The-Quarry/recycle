@@ -12,7 +12,7 @@ const items = (await getCollection('items')).map((i) => i.data).sort((a, b) => a
   <section><Search /></section>
   <ul class="az">
     {items.map((i) => {
-      const k = i.parts ? 'split' : i.verdict;
+      const k = i.parts ? (i.depends ? 'depends' : 'split') : i.verdict;
       return <li><a class="tn" href={`/${i.id}/`}><Fragment set:html={icon(i.icon, 18)} />{i.name}</a><span class={`v v-${k}`}>{VERDICTS[k].chip}</span></li>;
     })}
   </ul>
