@@ -37,7 +37,7 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
   import { VERDICTS } from '../lib/verdicts.js';
   import { bag } from '../lib/icons.js';
   import { feedPath } from '../lib/ics.js';
-  import { upcoming, weekColour, weekStart, activeNotices, beyondConfirmed, parishById, toDay, bagsFor } from '../lib/schedule.js';
+  import { upcoming, events, weekColour, weekStart, activeNotices, beyondConfirmed, parishById, toDay, bagsFor } from '../lib/schedule.js';
 
   const KEY = 'recycle:v1';
   const DAY = 86400000;
@@ -95,12 +95,14 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
       const cell = el('div', `wk wk-${colour}`);
       if (parishId != null && night != null) {
         const d = start + night * DAY;
-        cell.append(el('span', 'wd', fmt(d, { weekday: 'short' })));
-        cell.append(el('span', 'dt', fmt(d, { day: 'numeric', month: 'short' })));
+        const moved = events(schedule, parishId, night, d, d).find((e) => e.movedFrom === d);
+        const shown = moved ? moved.day : d;
+        cell.append(el('span', 'wd', fmt(shown, { weekday: 'short' })));
+        cell.append(el('span', 'dt', fmt(shown, { day: 'numeric', month: 'short' })));
         const mini = el('div', 'mini');
         mini.innerHTML = bagsFor(schedule, parishId, d).map((b) => bag(b, 16, label(b))).join('');
         cell.append(mini);
-        if (activeNotices(schedule, d).length) cell.append(el('span', 'mv', 'may move'));
+        if (moved) cell.append(el('span', 'mv', 'moved'));
       } else {
         cell.append(el('span', 'wd', 'Week of'));
         cell.append(el('span', 'dt', fmt(start, { day: 'numeric', month: 'short' })));
@@ -116,7 +118,8 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
     const prefs = read();
     out.replaceChildren();
 
-    for (const n of activeNotices(schedule, today)) out.append(el('p', 'notice', n.text));
+    const chosen = prefs && parishById(schedule, prefs.parish);
+    for (const n of activeNotices(schedule, today, chosen ? chosen.id : null)) out.append(el('p', 'notice', n.text));
     if (beyondConfirmed(schedule, today)) {
       out.append(el('p', 'notice', 'These dates follow the 2026 pattern. Check gov.gg/mybinnight until the new calendar is confirmed.'));
     }
@@ -148,7 +151,10 @@ const nights = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
       block.append(el('p', 'label', next.isToday ? 'Put out tonight' : 'Next to go out'));
       block.append(el('p', 'when', whenLabel(next.day, today)));
       block.append(bagRow(next.bags, 52));
-      if (activeNotices(schedule, next.day).length && next.day !== today) block.append(el('p', 'moved', 'This night may move over the holidays. Check gov.gg/mybinnight.'));
+      if (next.movedFromDate) {
+        const was = fmt(toDay(next.movedFromDate), { weekday: 'long', day: 'numeric', month: 'long' });
+        block.append(el('p', 'moved', `Moved from ${was} for the holidays.`));
+      }
       out.append(block);
     }
     out.append(el('p', 'label stripl', `Your ${NIGHTS[prefs.night]} nights`));

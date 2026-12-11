@@ -8,17 +8,37 @@
   "groups": {
     "town": {
       "name": "St Peter Port and St Sampson",
-      "blue": ["blue", "food", "black"],
-      "clear": ["clear", "food", "glass"]
+      "blue": [
+        "blue",
+        "food",
+        "black"
+      ],
+      "clear": [
+        "clear",
+        "food",
+        "glass"
+      ]
     },
     "country": {
       "name": "All other parishes",
-      "blue": ["blue", "food", "glass"],
-      "clear": ["clear", "food", "black"]
+      "blue": [
+        "blue",
+        "food",
+        "glass"
+      ],
+      "clear": [
+        "clear",
+        "food",
+        "black"
+      ]
     }
   },
   "parishes": [
-    { "id": "st-peter-port", "name": "St Peter Port", "group": "town" },
+    {
+      "id": "st-peter-port",
+      "name": "St Peter Port",
+      "group": "town"
+    },
     {
       "id": "st-sampson",
       "name": "St Sampson",
@@ -26,21 +46,105 @@
       "recyclingNight": 0,
       "recyclingNightNote": "Guernsey Waste's kerbside guide says St Sampson's blue or clear bag goes out on Sunday night, with the rest on your usual night."
     },
-    { "id": "vale", "name": "Vale", "group": "country" },
-    { "id": "castel", "name": "Castel", "group": "country" },
-    { "id": "st-saviour", "name": "St Saviour", "group": "country" },
-    { "id": "st-pierre-du-bois", "name": "St Pierre du Bois", "group": "country" },
-    { "id": "torteval", "name": "Torteval", "group": "country" },
-    { "id": "forest", "name": "Forest", "group": "country" },
-    { "id": "st-martin", "name": "St Martin", "group": "country" },
-    { "id": "st-andrew", "name": "St Andrew", "group": "country" }
+    {
+      "id": "vale",
+      "name": "Vale",
+      "group": "country"
+    },
+    {
+      "id": "castel",
+      "name": "Castel",
+      "group": "country"
+    },
+    {
+      "id": "st-saviour",
+      "name": "St Saviour",
+      "group": "country"
+    },
+    {
+      "id": "st-pierre-du-bois",
+      "name": "St Pierre du Bois",
+      "group": "country"
+    },
+    {
+      "id": "torteval",
+      "name": "Torteval",
+      "group": "country"
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "group": "country"
+    },
+    {
+      "id": "st-martin",
+      "name": "St Martin",
+      "group": "country"
+    },
+    {
+      "id": "st-andrew",
+      "name": "St Andrew",
+      "group": "country"
+    }
   ],
-  "overrides": [],
+  "overrides": [
+    {
+      "from": "2026-12-24",
+      "to": "2026-12-23",
+      "parishes": [
+        "torteval"
+      ],
+      "source": "Guernsey Waste: Christmas and New Year collection changes, 2026"
+    },
+    {
+      "from": "2026-12-31",
+      "to": "2026-12-30",
+      "parishes": [
+        "torteval"
+      ],
+      "source": "Guernsey Waste: Christmas and New Year collection changes, 2026"
+    },
+    {
+      "from": "2026-12-24",
+      "to": "2026-12-26",
+      "parishes": [
+        "castel",
+        "st-andrew",
+        "st-peter-port",
+        "st-sampson",
+        "st-saviour"
+      ],
+      "source": "Guernsey Waste: Christmas and New Year collection changes, 2026"
+    },
+    {
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "parishes": [
+        "castel",
+        "st-andrew",
+        "st-peter-port",
+        "st-sampson",
+        "st-saviour"
+      ],
+      "source": "Guernsey Waste: Christmas and New Year collection changes, 2026"
+    }
+  ],
   "notices": [
     {
       "from": "2026-12-20",
-      "to": "2027-01-03",
-      "text": "Collection nights can move over Christmas and New Year. Check gov.gg/mybinnight for your address before you put bags out."
+      "to": "2027-01-02",
+      "forUnsetParish": true,
+      "text": "Some Thursday collections move over Christmas and New Year. Choose your parish below to see your nights."
+    },
+    {
+      "from": "2026-12-20",
+      "to": "2027-01-02",
+      "parishes": [
+        "vale",
+        "forest",
+        "st-martin"
+      ],
+      "text": "Your parish isn't in the Christmas changes we've been sent, so collections should run as normal. If in doubt, check gov.gg/mybinnight."
     }
   ]
 }

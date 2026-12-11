@@ -40,9 +40,15 @@ export function bagsFor(schedule, parishId, day) {
   return schedule.groups[parish.group][weekColour(schedule, day)];
 }
 
-function applyOverride(schedule, day) {
-  const o = (schedule.overrides || []).find((x) => toDay(x.from) === day);
-  return o ? toDay(o.to) : day;
+// A one-off move of a set-out night, such as over Christmas. An override can be
+// limited to some parishes; the bags stay those of the original night.
+function override(schedule, parishId, day) {
+  return (schedule.overrides || []).find((x) => toDay(x.from) === day && (!x.parishes || x.parishes.includes(parishId))) || null;
+}
+
+function at(schedule, parishId, d, bags) {
+  const o = override(schedule, parishId, d);
+  return o ? { day: toDay(o.to), bags, movedFrom: d } : { day: d, bags };
 }
 
 // Set-out nights between two days (inclusive), soonest first.
@@ -58,10 +64,10 @@ export function events(schedule, parishId, night, from, to) {
     const recycling = full.filter((b) => b === 'blue' || b === 'clear');
     const rest = full.filter((b) => b !== 'blue' && b !== 'clear');
     if (parish.recyclingNight != null) {
-      if (wd === parish.recyclingNight) list.push({ day: applyOverride(schedule, d), bags: recycling });
-      if (wd === Number(night)) list.push({ day: applyOverride(schedule, d), bags: rest });
+      if (wd === parish.recyclingNight) list.push(at(schedule, parishId, d, recycling));
+      if (wd === Number(night)) list.push(at(schedule, parishId, d, rest));
     } else if (wd === Number(night)) {
-      list.push({ day: applyOverride(schedule, d), bags: full });
+      list.push(at(schedule, parishId, d, full));
     }
   }
   const merged = [];
@@ -70,20 +76,29 @@ export function events(schedule, parishId, night, from, to) {
     if (last && last.day === e.day) last.bags = [...new Set([...last.bags, ...e.bags])];
     else merged.push({ ...e });
   }
-  return merged.map((e) => ({ ...e, date: iso(e.day) }));
+  return merged.map((e) => ({ ...e, date: iso(e.day), ...(e.movedFrom != null ? { movedFromDate: iso(e.movedFrom) } : {}) }));
 }
 
 // The next few set-out nights from `today` (inclusive).
 export function upcoming(schedule, parishId, night, today, count = 2) {
   const start = toDay(today);
-  return events(schedule, parishId, night, start, start + 21 * DAY)
+  // Look back a week too: a night moved later (Thursday to Friday) starts from an earlier date.
+  return events(schedule, parishId, night, start - 7 * DAY, start + 21 * DAY)
+    .filter((e) => e.day >= start)
     .slice(0, count)
     .map((e) => ({ ...e, isToday: e.day === start }));
 }
 
-export function activeNotices(schedule, day) {
+// Notices in force on a day. With a parish, those for everyone or for that
+// parish; without one, those meant for people who haven't chosen a parish.
+export function activeNotices(schedule, day, parishId = null) {
   const d = toDay(day);
-  return (schedule.notices || []).filter((n) => d >= toDay(n.from) && d <= toDay(n.to));
+  return (schedule.notices || []).filter((n) => {
+    if (d < toDay(n.from) || d > toDay(n.to)) return false;
+    if (parishId == null) return !n.parishes;
+    if (n.forUnsetParish) return false;
+    return !n.parishes || n.parishes.includes(parishId);
+  });
 }
 
 export function beyondConfirmed(schedule, day) {
