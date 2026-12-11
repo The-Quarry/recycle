@@ -6,6 +6,7 @@ import Tonight from '../components/Tonight.astro';
 import context from '../data/context.json';
 import { VERDICTS } from '../lib/verdicts.js';
 import { icon } from '../lib/icons.js';
+import { makeArt } from '../lib/makeart.js';
 
 const items = (await getCollection('items')).map((i) => i.data);
 const top = items.filter((i) => i.top);
@@ -36,8 +37,8 @@ const max = Math.max(...chart.bars.map((b) => b.value));
 
   <section>
     <a class="card makehero" href="/make/" style="background:var(--yellow)">
-      <div><strong>Make something first</strong><span>Rockets, reindeer, papier-mâché planets and other things children can make from your recycling.</span></div>
-      <Fragment set:html={icon('gift', 40)} />
+      <div><strong>Christmas makes from your recycling</strong><span>Reindeer, baubles, snow globes and more, with step-by-step guides for children.</span></div>
+      <Fragment set:html={makeArt('reindeer', 72)} />
     </a>
   </section>
 

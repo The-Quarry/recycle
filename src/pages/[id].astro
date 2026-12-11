@@ -4,17 +4,23 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import { VERDICTS } from '../lib/verdicts.js';
 import { bag, icon } from '../lib/icons.js';
+import { makeArt } from '../lib/makeart.js';
 
 export async function getStaticPaths() {
   const items = await getCollection('items');
+  const allGuides = (await getCollection('guides')).map((g) => g.data);
   const byId = new Map(items.map((i) => [i.data.id, i.data]));
   return items.map(({ data }) => ({
     params: { id: data.id },
-    props: { item: data, related: (data.related ?? []).map((r) => byId.get(r)).filter(Boolean) },
+    props: {
+      item: data,
+      related: (data.related ?? []).map((r) => byId.get(r)).filter(Boolean),
+      guides: allGuides.filter((g) => g.items.includes(data.id)).sort((a, b) => Number(!!b.steps) - Number(!!a.steps)),
+    },
   }));
 }
 
-const { item, related } = Astro.props;
+const { item, related, guides } = Astro.props;
 const v = VERDICTS[item.verdict];
 const kerbside = v.where === 'kerbside';
 const description = `${item.name}: ${item.parts ? (item.depends ? 'it depends' : 'split it up') : v.label}. ${item.reason}`;
@@ -72,16 +78,23 @@ const description = `${item.name}: ${item.parts ? (item.depends ? 'it depends' :
     </section>
   )}
 
-  {item.makes && (
+  {guides.length > 0 && (
     <section>
       <h2>Make something with it</h2>
       <div class="makes">
-        {item.makes.map((m) => (
-          <article class="make">
-            <h3>{m.title}</h3>
-            <p>{m.how}</p>
-            {m.adult && <p class="adult">Needs a grown-up</p>}
-          </article>
+        {guides.map((g) => (
+          g.steps ? (
+            <a class="make makelink" href={`/make/${g.id}/`}>
+              {g.art && <Fragment set:html={makeArt(g.art, 64)} />}
+              <span><h3>{g.title}</h3><p>{g.summary}</p><span class="go">Full guide →</span></span>
+            </a>
+          ) : (
+            <article class="make">
+              <h3>{g.title}</h3>
+              <p>{g.summary}</p>
+              {g.adult && <p class="adult">Needs a grown-up</p>}
+            </article>
+          )
         ))}
       </div>
       <p class="small"><a href="/make/">More things to make from your recycling</a>. Rinse things first, and when you've finished, anything left over goes in the right bag.</p>
