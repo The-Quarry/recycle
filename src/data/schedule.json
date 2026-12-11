@@ -135,16 +135,6 @@
       "to": "2027-01-02",
       "forUnsetParish": true,
       "text": "Some Thursday collections move over Christmas and New Year. Choose your parish below to see your nights."
-    },
-    {
-      "from": "2026-12-20",
-      "to": "2027-01-02",
-      "parishes": [
-        "vale",
-        "forest",
-        "st-martin"
-      ],
-      "text": "Your parish isn't in the Christmas changes we've been sent, so collections should run as normal. If in doubt, check gov.gg/mybinnight."
     }
   ]
 }

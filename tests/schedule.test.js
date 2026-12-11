@@ -61,7 +61,7 @@ test('St Sampson recycling bag goes out on Sunday, the rest on the usual night',
 test('notices: chosen parish, unlisted parishes, and no parish', () => {
   assert.equal(activeNotices(schedule, '2026-12-11', 'castel').length, 0);
   assert.equal(activeNotices(schedule, '2026-12-24', 'castel').length, 0);
-  assert.equal(activeNotices(schedule, '2026-12-24', 'vale').length, 1);
+  assert.equal(activeNotices(schedule, '2026-12-24', 'vale').length, 0);
   assert.equal(activeNotices(schedule, '2026-12-24').length, 1);
   assert.equal(activeNotices(schedule, '2027-01-04').length, 0);
 });
