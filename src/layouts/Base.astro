@@ -55,6 +55,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       } catch (e) {
         document.documentElement.classList.add('embed');
       }
+      // Tell the page embedding us how tall we are, so the iframe can grow with
+      // search results and the tonight panel instead of scrolling inside itself.
+      if (window.parent !== window) {
+        var send = function () {
+          window.parent.postMessage({ type: 'quarry-recycle-height', height: document.documentElement.scrollHeight }, '*');
+        };
+        window.addEventListener('load', send);
+        document.addEventListener('DOMContentLoaded', function () {
+          if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.documentElement);
+          send();
+        });
+      }
     </script>
   </head>
   <body>
