@@ -58,8 +58,45 @@ test('St Sampson recycling bag goes out on Sunday, the rest on the usual night',
   assert.deepEqual(ev[1].bags, ['food', 'glass']);
 });
 
-test('Christmas notice is active over the holidays only', () => {
-  assert.equal(activeNotices(schedule, '2026-12-11').length, 0);
+test('notices: chosen parish, unlisted parishes, and no parish', () => {
+  assert.equal(activeNotices(schedule, '2026-12-11', 'castel').length, 0);
+  assert.equal(activeNotices(schedule, '2026-12-24', 'castel').length, 0);
+  assert.equal(activeNotices(schedule, '2026-12-24', 'vale').length, 1);
   assert.equal(activeNotices(schedule, '2026-12-24').length, 1);
   assert.equal(activeNotices(schedule, '2027-01-04').length, 0);
+});
+
+const nights = (parish, night, from, n = 3) => upcoming(schedule, parish, night, from, n).map((e) => [e.date, e.bags.join('+'), e.movedFromDate || '']);
+
+test('Christmas: Castel Thursday nights move to Saturday 26 and Friday 1', () => {
+  assert.deepEqual(nights('castel', 4, '2026-12-21'), [
+    ['2026-12-26', 'blue+food+glass', '2026-12-24'],
+    ['2027-01-01', 'clear+food+black', '2026-12-31'],
+    ['2027-01-07', 'blue+food+glass', ''],
+  ]);
+});
+
+test('Christmas: on Friday 1 January the moved night is tonight', () => {
+  const [e] = upcoming(schedule, 'castel', 4, '2027-01-01', 1);
+  assert.equal(e.date, '2027-01-01');
+  assert.equal(e.isToday, true);
+});
+
+test('Christmas: Torteval moves a day earlier, and the 24th then shows the next night', () => {
+  assert.deepEqual(nights('torteval', 4, '2026-12-21', 2), [['2026-12-23', 'blue+food+glass', '2026-12-24'], ['2026-12-30', 'clear+food+black', '2026-12-31']]);
+  assert.equal(upcoming(schedule, 'torteval', 4, '2026-12-24', 1)[0].date, '2026-12-30');
+});
+
+test('Christmas: St Pierre du Bois and other nights are unaffected', () => {
+  assert.equal(upcoming(schedule, 'st-pierre-du-bois', 4, '2026-12-21', 1)[0].date, '2026-12-24');
+  assert.equal(upcoming(schedule, 'castel', 0, '2026-12-27', 1)[0].date, '2026-12-27');
+  assert.equal(upcoming(schedule, 'castel', 1, '2026-12-28', 1)[0].date, '2026-12-28');
+});
+
+test('Christmas: St Sampson Thursday rest moves, Sunday recycling does not', () => {
+  assert.deepEqual(nights('st-sampson', 4, '2026-12-21', 3), [
+    ['2026-12-26', 'food+black', '2026-12-24'],
+    ['2026-12-27', 'clear', ''],
+    ['2027-01-01', 'food+glass', '2026-12-31'],
+  ]);
 });

@@ -58,7 +58,11 @@ export function buildFeed(schedule, parishId, night, { now = new Date(), site = 
   for (const e of events(schedule, parishId, night, from, to)) {
     const bags = e.bags.map((b) => VERDICTS[b].label);
     const notes = [`Put out tonight: ${bags.join(', ')}.`];
-    for (const n of activeNotices(schedule, e.day)) notes.push(n.text);
+    if (e.movedFromDate) {
+      const was = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(e.movedFromDate + 'T00:00:00Z'));
+      notes.push(`Moved from ${was} for the holidays.`);
+    }
+    for (const n of activeNotices(schedule, e.day, parishId)) notes.push(n.text);
     if (beyondConfirmed(schedule, e.day)) notes.push('Based on the current pattern; the new year calendar is not yet confirmed. Check gov.gg/mybinnight.');
     notes.push(`Not sure what goes where? ${site}/`);
     const d = compact(e.date);
@@ -68,7 +72,7 @@ export function buildFeed(schedule, parishId, night, { now = new Date(), site = 
       `DTSTAMP:${stamp}`,
       `DTSTART;TZID=Europe/London:${d}T180000`,
       `DTEND;TZID=Europe/London:${d}T181500`,
-      `SUMMARY:${escapeText('Bins tonight: ' + bags.join(', ').toLowerCase())}`,
+      `SUMMARY:${escapeText((e.movedFromDate ? 'Bins tonight (moved): ' : 'Bins tonight: ') + bags.join(', ').toLowerCase())}`,
       `DESCRIPTION:${escapeText(notes.join('\n\n'))}`,
       `URL:${site}/`,
       'TRANSP:TRANSPARENT',

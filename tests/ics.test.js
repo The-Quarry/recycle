@@ -18,10 +18,18 @@ test('Thursday feed for Castel starts with the right nights and bags', () => {
   assert.ok(count >= 53 && count <= 54, `expected a year of weekly events, got ${count}`);
 });
 
-test('holiday nights carry the Christmas warning', () => {
+test('moved holiday nights appear on their new date, saying so', () => {
   const ics = buildFeed(schedule, 'castel', 4, { now }).replace(/\r\n /g, '');
-  const christmasEve = ics.split('BEGIN:VEVENT').find((e) => e.includes('20261224T180000'));
-  assert.match(christmasEve, /Christmas and New Year/);
+  assert.ok(!ics.includes('20261224T180000'));
+  const boxing = ics.split('BEGIN:VEVENT').find((e) => e.includes('20261226T180000'));
+  assert.match(boxing, /SUMMARY:Bins tonight \(moved\)/);
+  assert.match(boxing, /Moved from Thursday 24 December/);
+});
+
+test('parishes not in the changes get the check-gov.gg note', () => {
+  const ics = buildFeed(schedule, 'vale', 4, { now }).replace(/\r\n /g, '');
+  const eve = ics.split('BEGIN:VEVENT').find((e) => e.includes('20261224T180000'));
+  assert.match(eve, /isn't in the Christmas changes/);
 });
 
 test('every line is 75 octets or fewer', () => {
