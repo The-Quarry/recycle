@@ -36,6 +36,10 @@ export function fold(line) {
 
 const compact = (isoDate) => isoDate.replace(/-/g, '');
 
+// When the reminder fires on each set-out night. 4pm, so it arrives in daylight
+// in winter, before most people have put their bags out.
+export const REMINDER = { start: '160000', end: '161500', label: '4pm' };
+
 export function feedPath(parishId, night) {
   return `/calendar/${parishId}-${NIGHTS[night].toLowerCase()}.ics`;
 }
@@ -70,8 +74,8 @@ export function buildFeed(schedule, parishId, night, { now = new Date(), site = 
       'BEGIN:VEVENT',
       `UID:${e.date}-${parishId}-${night}@recycle.thequarry.media`,
       `DTSTAMP:${stamp}`,
-      `DTSTART;TZID=Europe/London:${d}T180000`,
-      `DTEND;TZID=Europe/London:${d}T181500`,
+      `DTSTART;TZID=Europe/London:${d}T${REMINDER.start}`,
+      `DTEND;TZID=Europe/London:${d}T${REMINDER.end}`,
       `SUMMARY:${escapeText((e.movedFromDate ? 'Bins tonight (moved): ' : 'Bins tonight: ') + bags.join(', ').toLowerCase())}`,
       `DESCRIPTION:${escapeText(notes.join('\n\n'))}`,
       `URL:${site}/`,

@@ -13,22 +13,22 @@ test('feed paths read naturally', () => {
 test('Thursday feed for Castel starts with the right nights and bags', () => {
   const ics = buildFeed(schedule, 'castel', 4, { now });
   assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
-  assert.match(ics, /DTSTART;TZID=Europe\/London:20261217T180000\r\nDTEND;TZID=Europe\/London:20261217T181500\r\nSUMMARY:Bins tonight: clear bag\\, food caddy\\, black bag/);
+  assert.match(ics, /DTSTART;TZID=Europe\/London:20261217T160000\r\nDTEND;TZID=Europe\/London:20261217T161500\r\nSUMMARY:Bins tonight: clear bag\\, food caddy\\, black bag/);
   const count = (ics.match(/BEGIN:VEVENT/g) || []).length;
   assert.ok(count >= 53 && count <= 54, `expected a year of weekly events, got ${count}`);
 });
 
 test('moved holiday nights appear on their new date, saying so', () => {
   const ics = buildFeed(schedule, 'castel', 4, { now }).replace(/\r\n /g, '');
-  assert.ok(!ics.includes('20261224T180000'));
-  const boxing = ics.split('BEGIN:VEVENT').find((e) => e.includes('20261226T180000'));
+  assert.ok(!ics.includes('20261224T160000'));
+  const boxing = ics.split('BEGIN:VEVENT').find((e) => e.includes('20261226T160000'));
   assert.match(boxing, /SUMMARY:Bins tonight \(moved\)/);
   assert.match(boxing, /Moved from Thursday 24 December/);
 });
 
 test('parishes not in the changes keep their normal nights', () => {
   const ics = buildFeed(schedule, 'vale', 4, { now });
-  assert.ok(ics.includes('20261224T180000'));
+  assert.ok(ics.includes('20261224T160000'));
   assert.ok(!ics.includes('(moved)'));
 });
 
